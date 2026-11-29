@@ -1,0 +1,313 @@
+{
+  "_comentario": "GDD v1.1 sección 6. Requisito: {familia o etiqueta: cantidad}; 'distintas' = títulos distintos (default, ver revisiones). v1.3: 'dificultad' = la impresa en v1.1; 'dificultad_medida' (1-5) sale de simular v1_3_oficial con la Conquista fija (3200 partidas, 3-6J) según las Migajas de Caprichos por turno: ≥2,2 → 1; 1,95-2,2 → 2; 1,7-1,95 → 3; 1,35-1,7 → 4; <1,35 → 5. La Manía Recaída del Ex en v1.3 paga 2 menos (parámetro recaida_descuento).",
+  "conquistas": [
+    {
+      "id": "reina_visto",
+      "nombre": "La Reina del Visto",
+      "dificultad": 2,
+      "mania": "desinteres_selectivo",
+      "caprichos": [
+        {
+          "pide": {
+            "ATENCION": 2
+          },
+          "distintas": true,
+          "incluye_etiqueta": [
+            "MENSAJE",
+            "CONVERSACION"
+          ],
+          "paga": 4
+        },
+        {
+          "pide": {
+            "ATENCION": 1,
+            "EXCUSAS": 1
+          },
+          "paga": 4
+        },
+        {
+          "pide": {
+            "DISTANCIA": 1,
+            "ATENCION": 1
+          },
+          "paga": 5
+        }
+      ],
+      "dificultad_medida": 4,
+      "medicion": {
+        "migajas_capricho_por_turno": 1.47,
+        "caprichos_por_turno": 0.354,
+        "rondas": 10.2,
+        "rey": 52.1,
+        "dc": 47.8
+      }
+    },
+    {
+      "id": "love_bomber",
+      "nombre": "El Love Bomber",
+      "dificultad": 2,
+      "mania": "montana_rusa",
+      "caprichos": [
+        {
+          "pide": {
+            "ATENCION": 2
+          },
+          "distintas": true,
+          "paga": 4
+        },
+        {
+          "pide": {
+            "REGALO": 1,
+            "ELOGIO": 1
+          },
+          "paga": 5
+        },
+        {
+          "pide": {
+            "ATENCION": 3
+          },
+          "distintas": true,
+          "paga": 7
+        }
+      ],
+      "dificultad_medida": 5,
+      "medicion": {
+        "migajas_capricho_por_turno": 1.09,
+        "caprichos_por_turno": 0.25,
+        "rondas": 9.37,
+        "rey": 65.4,
+        "dc": 34.6
+      }
+    },
+    {
+      "id": "casi_algo",
+      "nombre": "El Casi Algo",
+      "dificultad": 4,
+      "mania": "idas_y_vueltas",
+      "caprichos": [
+        {
+          "pide": {
+            "ATENCION": 1,
+            "EXCUSAS": 1
+          },
+          "paga": 4
+        },
+        {
+          "pide": {
+            "ATENCION": 1,
+            "HISTERIQUEO": 1,
+            "EXCUSAS": 1
+          },
+          "paga": 6
+        },
+        {
+          "pide": {
+            "EXCUSAS": 2,
+            "ATENCION": 1
+          },
+          "distintas_en": "EXCUSAS",
+          "paga": 6
+        }
+      ],
+      "dificultad_medida": 2,
+      "medicion": {
+        "migajas_capricho_por_turno": 2.11,
+        "caprichos_por_turno": 0.414,
+        "rondas": 7.48,
+        "rey": 78.6,
+        "dc": 21.3
+      }
+    },
+    {
+      "id": "adicto_likes",
+      "nombre": "El/La Adicto/a a los Likes",
+      "dificultad": 3,
+      "mania": "peaje_validacion",
+      "caprichos": [
+        {
+          "pide": {
+            "ELOGIO|PUBLICO": 2
+          },
+          "paga": 4
+        },
+        {
+          "pide": {
+            "PUBLICO": 1,
+            "ATENCION": 1
+          },
+          "paga": 5
+        },
+        {
+          "pide": {
+            "ATENCION": 2,
+            "HISTERIQUEO": 1
+          },
+          "paga": 6
+        }
+      ],
+      "dificultad_medida": 5,
+      "medicion": {
+        "migajas_capricho_por_turno": 1.25,
+        "caprichos_por_turno": 0.222,
+        "rondas": 9.26,
+        "rey": 69.8,
+        "dc": 30.2
+      }
+    },
+    {
+      "id": "ex_vuelve",
+      "nombre": "El Ex que Vuelve",
+      "dificultad": 3,
+      "mania": "recaida",
+      "caprichos": [
+        {
+          "pide": {
+            "HISTERIQUEO": 1,
+            "ATENCION": 1
+          },
+          "paga": 4
+        },
+        {
+          "pide": {
+            "EX|DISTANCIA": 1,
+            "EXCUSAS": 1,
+            "ATENCION": 1
+          },
+          "paga": 6
+        },
+        {
+          "pide": {
+            "HISTERIQUEO": 2,
+            "ATENCION": 1
+          },
+          "distintas_en": "HISTERIQUEO",
+          "paga": 7
+        }
+      ],
+      "dificultad_medida": 1,
+      "medicion": {
+        "migajas_capricho_por_turno": 2.3,
+        "caprichos_por_turno": 0.518,
+        "rondas": 7.65,
+        "rey": 78.1,
+        "dc": 21.9
+      }
+    },
+    {
+      "id": "vueltero",
+      "nombre": "El/La Vueltero/a",
+      "dificultad": 4,
+      "mania": "premio_consuelo",
+      "caprichos": [
+        {
+          "pide": {
+            "HISTERIQUEO": 2
+          },
+          "distintas": true,
+          "paga": 4
+        },
+        {
+          "pide": {
+            "HISTERIQUEO": 1,
+            "ATENCION": 1
+          },
+          "paga": 4
+        },
+        {
+          "pide": {
+            "HISTERIQUEO": 1,
+            "ATENCION": 1,
+            "EXCUSAS": 1
+          },
+          "paga": 6
+        }
+      ],
+      "dificultad_medida": 2,
+      "medicion": {
+        "migajas_capricho_por_turno": 2.06,
+        "caprichos_por_turno": 0.415,
+        "rondas": 7.54,
+        "rey": 79.9,
+        "dc": 20.1
+      }
+    },
+    {
+      "id": "inalcanzable",
+      "nombre": "El/La Inalcanzable",
+      "dificultad": 5,
+      "mania": "cotizacion_alta",
+      "caprichos": [
+        {
+          "pide": {
+            "DISTANCIA": 1,
+            "ATENCION": 1
+          },
+          "paga": 5
+        },
+        {
+          "pide": {
+            "HISTERIQUEO": 2,
+            "ATENCION": 1
+          },
+          "distintas_en": "HISTERIQUEO",
+          "paga": 7
+        },
+        {
+          "pide": {
+            "DISTANCIA": 1,
+            "EXCUSAS": 1,
+            "ATENCION": 1
+          },
+          "paga": 6
+        }
+      ],
+      "dificultad_medida": 3,
+      "medicion": {
+        "migajas_capricho_por_turno": 1.83,
+        "caprichos_por_turno": 0.289,
+        "rondas": 7.63,
+        "rey": 82.5,
+        "dc": 17.4
+      }
+    },
+    {
+      "id": "nada_serio",
+      "nombre": "No Busco Nada Serio",
+      "dificultad": 3,
+      "mania": "fobia_compromiso",
+      "caprichos": [
+        {
+          "pide": {
+            "ATENCION": 1,
+            "EXCUSAS": 1
+          },
+          "paga": 4
+        },
+        {
+          "pide": {
+            "EXCUSAS": 2,
+            "ATENCION": 1
+          },
+          "distintas_en": "EXCUSAS",
+          "paga": 6
+        },
+        {
+          "pide": {
+            "ATENCION": 1,
+            "HISTERIQUEO": 1,
+            "EXCUSAS": 1
+          },
+          "paga": 6
+        }
+      ],
+      "dificultad_medida": 4,
+      "medicion": {
+        "migajas_capricho_por_turno": 1.6,
+        "caprichos_por_turno": 0.308,
+        "rondas": 10.98,
+        "rey": 47.7,
+        "dc": 52.2
+      }
+    }
+  ]
+}

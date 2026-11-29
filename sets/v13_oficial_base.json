@@ -1,0 +1,2967 @@
+{
+  "formato": "migajeros-config",
+  "version": 1,
+  "nombre": "v1.3 oficial (base)",
+  "descripcion": "",
+  "creado": "2026-11-28T20:32:27",
+  "config": {
+    "_comentario": "Cada variante hereda de 'base' y pisa solo lo que cambia. Editá este archivo para probar reglas antes de imprimir. Cualquier número de las reglas puede escribirse por escala como {\"3\":..,\"4\":..,\"5\":..,\"6\":..} (v1.2).",
+    "simulacion": {
+      "partidas_por_escala": 300,
+      "jugadores": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "semilla": 42,
+      "procesos": 0,
+      "_procesos": "0 = usar todos los núcleos de la compu; 1 = sin paralelo",
+      "poblacion": {
+        "adaptativo": 2,
+        "codicioso": 1,
+        "salidor": 1,
+        "agresivo": 1,
+        "azar": 0
+      },
+      "_poblacion": "Pesos para sortear el perfil de cada asiento. Poné azar > 0 para sumar jugadores al azar.",
+      "perfiles": {
+        "codicioso": {
+          "modo": "rey",
+          "peso_capricho": 1.2,
+          "peso_ataque": 0.8,
+          "prob_reaccion": 0.6,
+          "desconfianza": 0.7
+        },
+        "salidor": {
+          "modo": "salida",
+          "peso_capricho": 0.8,
+          "peso_ataque": 0.9,
+          "prob_reaccion": 0.8,
+          "desconfianza": 0.8
+        },
+        "agresivo": {
+          "modo": "rey",
+          "peso_capricho": 0.9,
+          "peso_ataque": 1.6,
+          "prob_reaccion": 0.5,
+          "desconfianza": 0.7
+        },
+        "adaptativo": {
+          "modo": "adaptativo",
+          "peso_capricho": 1.0,
+          "peso_ataque": 1.0,
+          "prob_reaccion": 0.7,
+          "desconfianza": 0.7
+        },
+        "azar": {
+          "modo": "azar",
+          "prob_reaccion": 0.5,
+          "desconfianza": 0.0
+        }
+      },
+      "_desconfianza": "Probabilidad de negarse a pasar Red Flags o Darse Cuenta a quien tiene la Inversión vacía y pocas Migajas."
+    },
+    "base": {
+      "meta_migajas": 30,
+      "migajas_iniciales": 3,
+      "migajas_por_asiento": 0,
+      "banco_total": 120,
+      "mano_max": 5,
+      "borrador_max": 1,
+      "acciones_por_turno": 2,
+      "capricho_max_por_turno": 1,
+      "capricho_gasta_accion": true,
+      "mercado_cartas": 3,
+      "costo_mercado": 2,
+      "costo_releer_chat": 3,
+      "inversion_limite": 5,
+      "renta_umbral": 3,
+      "renta_por_monton": false,
+      "crisis_conserva": 1,
+      "crisis_multa": 1,
+      "crisis_solo_por_capricho": true,
+      "te_hace_caso_cartas": 3,
+      "darse_cuenta": {
+        "red_flags_necesarias": 3,
+        "migajas_max": 12,
+        "prohibido_lider": true,
+        "inversion_max": 0,
+        "_red_flags_necesarias": "Puede ser un número o por jugadores, ej. {\"3\":3,\"4\":3,\"5\":4,\"6\":4}"
+      },
+      "escalado": {
+        "red_flags": {
+          "3": 5,
+          "4": 6,
+          "5": 8,
+          "6": 9
+        },
+        "darse_cuenta": {
+          "3": 2,
+          "4": 3,
+          "5": 3,
+          "6": 4
+        }
+      },
+      "conquista": "aleatoria",
+      "max_rondas": 60,
+      "version_cartas": "v1_1",
+      "_version_cartas": "'v1_1' = cartas y efectos del GDD v1.1; 'v1_2' = reglamento v1.2 (data/cartas_v1_2.json + efectos_v1_2.py).",
+      "bono_trato_socio": 0,
+      "bono_trato_activo": 0,
+      "bono_trato_cartas_socio": 0,
+      "banco_vacio_corona": false,
+      "banco_sin_fondos": "nada",
+      "impuesto_lider": 0,
+      "_banco_sin_fondos": "'nada' = si el Banco no alcanza no se cobra; 'lider_paga' (v1.3) = el faltante lo paga quien tenga más Migajas.",
+      "recaida_descuento": 0
+    },
+    "variantes": {
+      "v1_1_oficial": {
+        "_descripcion": "Reglas del GDD v1.1 tal cual (con los defaults de revisiones-migajeros.md)."
+      },
+      "meta_25": {
+        "_descripcion": "El Rey se corona con 25 Migajas en vez de 30.",
+        "meta_migajas": 25
+      },
+      "salida_facil_15": {
+        "_descripcion": "Darse Cuenta permite hasta 15 Migajas (en vez de 12).",
+        "darse_cuenta": {
+          "migajas_max": 15
+        }
+      },
+      "renta_por_monton": {
+        "_descripcion": "Cada montón con 3 cartas da +1 Migaja (en vez de +1 total).",
+        "renta_por_monton": true
+      },
+      "inversion_4": {
+        "_descripcion": "La Crisis llega con la 5.ª carta (límite 4 en vez de 5).",
+        "inversion_limite": 4
+      },
+      "mercado_caro": {
+        "_descripcion": "Comprar del Mercado cuesta 3 Migajas.",
+        "costo_mercado": 3
+      },
+      "sin_borrador": {
+        "_descripcion": "Sin Borrador del Chat (no hay carta oculta protegida).",
+        "borrador_max": 0
+      },
+      "menos_rf_5_6j": {
+        "_descripcion": "Menos copias en mesas grandes: 6 Red Flags y 3 Darse Cuenta en 5J y 6J.",
+        "escalado": {
+          "red_flags": {
+            "5": 6,
+            "6": 6
+          },
+          "darse_cuenta": {
+            "6": 3
+          }
+        }
+      },
+      "salida_4rf_5_6j": {
+        "_descripcion": "En 5J y 6J Darse Cuenta pide 4 Red Flags (3 en 3J y 4J).",
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 3,
+            "5": 4,
+            "6": 4
+          }
+        }
+      },
+      "combo_5_6j": {
+        "_descripcion": "Combina las dos: 6 Red Flags y 3 Darse Cuenta en 5J/6J, y Darse Cuenta pide 4 Red Flags en 5J/6J.",
+        "escalado": {
+          "red_flags": {
+            "5": 6,
+            "6": 6
+          },
+          "darse_cuenta": {
+            "6": 3
+          }
+        },
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 3,
+            "5": 4,
+            "6": 4
+          }
+        }
+      },
+      "v1_2_oficial": {
+        "_descripcion": "Reglamento v1.2 (Migajeros_GDD_v1-2.md): mazo fijo de 72 en toda escala, cartas v1.2 (captar atención da Migajas del Banco, Darse Cuenta las quita), parámetros por escala, +2/+1 Migajas por asiento, Bono de Trato +1 al socio y Banco vacío corona al líder.",
+        "version_cartas": "v1_2",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": {
+          "3": 30,
+          "4": 30,
+          "5": 29,
+          "6": 24
+        },
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": {
+          "3": 2,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 1,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": true,
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 3
+          },
+          "migajas_max": {
+            "3": 10,
+            "4": 99,
+            "5": 99,
+            "6": 8
+          },
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        }
+      },
+      "v1_2_asiento_1": {
+        "_descripcion": "v1.2 con la compensación original del autor: +1 Migaja por asiento en todas las escalas.",
+        "version_cartas": "v1_2",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": {
+          "3": 30,
+          "4": 30,
+          "5": 29,
+          "6": 24
+        },
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": 1,
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 1,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": true,
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 3
+          },
+          "migajas_max": {
+            "3": 10,
+            "4": 99,
+            "5": 99,
+            "6": 8
+          },
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        }
+      },
+      "v1_2_sin_asiento": {
+        "_descripcion": "v1.2 sin compensación por orden de turno (todos arrancan con 3).",
+        "version_cartas": "v1_2",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": {
+          "3": 30,
+          "4": 30,
+          "5": 29,
+          "6": 24
+        },
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": 0,
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 1,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": true,
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 3
+          },
+          "migajas_max": {
+            "3": 10,
+            "4": 99,
+            "5": 99,
+            "6": 8
+          },
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        }
+      },
+      "v1_2_sin_bono": {
+        "_descripcion": "v1.2 sin Bono de Trato (para medir su efecto en la negociación).",
+        "version_cartas": "v1_2",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": {
+          "3": 30,
+          "4": 30,
+          "5": 29,
+          "6": 24
+        },
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": {
+          "3": 2,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 0,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": true,
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 3
+          },
+          "migajas_max": {
+            "3": 10,
+            "4": 99,
+            "5": 99,
+            "6": 8
+          },
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        }
+      },
+      "v1_2_bono_cartas": {
+        "_descripcion": "v1.2 con Bono de Trato en cartas (el socio roba 1) en vez de Migajas. Descartada: acelera y favorece al J1.",
+        "version_cartas": "v1_2",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": {
+          "3": 30,
+          "4": 30,
+          "5": 29,
+          "6": 24
+        },
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": {
+          "3": 2,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 0,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": true,
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 3
+          },
+          "migajas_max": {
+            "3": 10,
+            "4": 99,
+            "5": 99,
+            "6": 8
+          },
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        },
+        "bono_trato_cartas_socio": 1
+      },
+      "v1_2_6j_largo": {
+        "_descripcion": "v1.2 con 6J más largo: meta 26 y 4 Red Flags sin tope en 6J.",
+        "version_cartas": "v1_2",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": {
+          "3": 30,
+          "4": 30,
+          "5": 29,
+          "6": 26
+        },
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": {
+          "3": 2,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 1,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": true,
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          },
+          "migajas_max": {
+            "3": 10,
+            "4": 99,
+            "5": 99,
+            "6": 99
+          },
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        }
+      },
+      "v1_2_sin_banco_vacio": {
+        "_descripcion": "v1.2 sin la regla de Banco vacío (si el Banco se agota, nadie cobra y la partida puede trabarse).",
+        "version_cartas": "v1_2",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": {
+          "3": 30,
+          "4": 30,
+          "5": 29,
+          "6": 24
+        },
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": {
+          "3": 2,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 1,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": false,
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 3
+          },
+          "migajas_max": {
+            "3": 10,
+            "4": 99,
+            "5": 99,
+            "6": 8
+          },
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        }
+      },
+      "v1_2_meta_30": {
+        "_descripcion": "v1.2 con meta 30 y requisitos de v1.1 (3 RF, ≤12) en todas las escalas: muestra por qué hacen falta parámetros por escala.",
+        "version_cartas": "v1_2",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": 30,
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": {
+          "3": 2,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 1,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": true,
+        "darse_cuenta": {
+          "red_flags_necesarias": 3,
+          "migajas_max": 12,
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        }
+      },
+      "v1_3_oficial": {
+        "_descripcion": "Reglamento v1.3 (Migajeros_GDD_v1-2.md, revisión 1.3): efectos declarativos en datos, «¡Amigo, Date Cuenta!» con negación boca abajo, la partida termina solo por Rey o Darse Cuenta (si el Banco no alcanza, paga el líder), Recaída paga 2 menos.",
+        "version_cartas": "v1_3",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": {
+          "3": 30,
+          "4": 30,
+          "5": 29,
+          "6": 24
+        },
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": {
+          "3": 2,
+          "4": 2,
+          "5": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "6": 1
+        },
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 1,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": false,
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 3
+          },
+          "migajas_max": {
+            "3": 10,
+            "4": 99,
+            "5": 99,
+            "6": 8
+          },
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        },
+        "banco_sin_fondos": "lider_paga",
+        "impuesto_lider": 0,
+        "_impuesto_lider": "Corte al líder: al empezar su turno, el líder único devuelve esta cantidad al Banco.",
+        "recaida_descuento": 2
+      },
+      "v1_3_corte_lider": {
+        "_descripcion": "v1.3 + corte al líder en 6J: el líder único devuelve 1 Migaja al Banco al empezar su turno.",
+        "version_cartas": "v1_3",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": {
+          "3": 30,
+          "4": 30,
+          "5": 29,
+          "6": 24
+        },
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": {
+          "3": 2,
+          "4": 2,
+          "5": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "6": 1
+        },
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 1,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": false,
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 3
+          },
+          "migajas_max": {
+            "3": 10,
+            "4": 99,
+            "5": 99,
+            "6": 8
+          },
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        },
+        "banco_sin_fondos": "lider_paga",
+        "impuesto_lider": {
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 1
+        },
+        "_impuesto_lider": "Corte al líder: al empezar su turno, el líder único devuelve esta cantidad al Banco.",
+        "recaida_descuento": 2
+      },
+      "v1_3_banco_vacio": {
+        "_descripcion": "v1.3 con el final de v1.2 por Banco vacío (para comparar).",
+        "version_cartas": "v1_3",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": {
+          "3": 30,
+          "4": 30,
+          "5": 29,
+          "6": 24
+        },
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": {
+          "3": 2,
+          "4": 2,
+          "5": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "6": 1
+        },
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 1,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": true,
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 3
+          },
+          "migajas_max": {
+            "3": 10,
+            "4": 99,
+            "5": 99,
+            "6": 8
+          },
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        },
+        "banco_sin_fondos": "nada",
+        "impuesto_lider": 0,
+        "_impuesto_lider": "Corte al líder: al empezar su turno, el líder único devuelve esta cantidad al Banco.",
+        "recaida_descuento": 2
+      },
+      "v1_3_sin_recaida": {
+        "_descripcion": "v1.3 sin el ajuste de Recaída (El Ex que Vuelve sin descuento).",
+        "version_cartas": "v1_3",
+        "escalado": {
+          "red_flags": {
+            "3": 9,
+            "4": 9,
+            "5": 9,
+            "6": 9
+          },
+          "darse_cuenta": {
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4
+          }
+        },
+        "meta_migajas": {
+          "3": 30,
+          "4": 30,
+          "5": 29,
+          "6": 24
+        },
+        "migajas_iniciales": 3,
+        "migajas_por_asiento": {
+          "3": 2,
+          "4": 2,
+          "5": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "6": 1
+        },
+        "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
+        "bono_trato_socio": 1,
+        "bono_trato_activo": 0,
+        "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
+        "crisis_solo_por_capricho": false,
+        "banco_vacio_corona": false,
+        "darse_cuenta": {
+          "red_flags_necesarias": {
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 3
+          },
+          "migajas_max": {
+            "3": 10,
+            "4": 99,
+            "5": 99,
+            "6": 8
+          },
+          "inversion_max": 0,
+          "prohibido_lider": true,
+          "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
+        },
+        "banco_sin_fondos": "lider_paga",
+        "impuesto_lider": 0,
+        "_impuesto_lider": "Corte al líder: al empezar su turno, el líder único devuelve esta cantidad al Banco.",
+        "recaida_descuento": 0
+      }
+    }
+  },
+  "datos": {
+    "cartas.json": {
+      "_comentario": "Transcripción del GDD v1.1 (secciones 5 y 9). 'escala' lista el mínimo de jugadores de cada copia: [3,3,5] = 2 copias 3+ y 1 copia 5+.",
+      "cartas": [
+        {
+          "id": "buenos_dias",
+          "nombre": "Mensaje de buenos días",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "MENSAJE"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "te_extrano",
+          "nombre": "Te extraño",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "AFECTO"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "me_acorde",
+          "nombre": "Me acordé de vos",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "AFECTO"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "cumplido",
+          "nombre": "Cumplido genérico",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "ELOGIO"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "sos_diferente",
+          "nombre": "Sos diferente",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "ELOGIO"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "regalo_minimo",
+          "nombre": "Regalo mínimo",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "REGALO"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "plan",
+          "nombre": "Plan que nunca se concreta",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "PLAN"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "nota_voz",
+          "nombre": "Nota de voz de 7 minutos",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "CONVERSACION"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "foto_historias",
+          "nombre": "Foto juntos para historias",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "PUBLICO"
+          ],
+          "escala": [
+            3
+          ]
+        },
+        {
+          "id": "mejores_amigos",
+          "nombre": "Subir a 'Mejores Amigos'",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "PUBLICO"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "llegue_bien",
+          "nombre": "Llegué bien",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "CUIDADO"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "ghosting",
+          "nombre": "Ghosting",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DISTANCIA"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "love_bombing",
+          "nombre": "Love Bombing",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "INTENSIDAD"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "tortilla",
+          "nombre": "Dar Vuelta la Tortilla",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "MANIPULACION"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "breadcrumbing",
+          "nombre": "Breadcrumbing",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DOSIS"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "celos",
+          "nombre": "Escena de Celos",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "CONTROL"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "capturas",
+          "nombre": "Capturas al Grupo",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DRAMA"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "volvi_ex",
+          "nombre": "Volví con mi ex",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "EX"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "rf_fantasma",
+          "nombre": "Red Flag: Actitud Fantasma",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DISTANCIA",
+            "SENAL"
+          ],
+          "escala": [
+            3,
+            3,
+            5
+          ]
+        },
+        {
+          "id": "rf_doble",
+          "nombre": "Red Flag: Doble Discurso",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "MANIPULACION",
+            "SENAL"
+          ],
+          "escala": [
+            3,
+            3,
+            5
+          ]
+        },
+        {
+          "id": "rf_control",
+          "nombre": "Red Flag: Escena de Control",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "CONTROL",
+            "SENAL"
+          ],
+          "escala": [
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "id": "ocupado",
+          "nombre": "Estaba ocupado/a",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "EVASION"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "reaccion": true
+        },
+        {
+          "id": "no_vi",
+          "nombre": "No vi el mensaje",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "EVASION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true
+        },
+        {
+          "id": "no_parece",
+          "nombre": "No es lo que parece",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "JUSTIFICACION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true
+        },
+        {
+          "id": "necesito_tiempo",
+          "nombre": "Necesito tiempo",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "LIMITE"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": false
+        },
+        {
+          "id": "no_listo",
+          "nombre": "No estoy listo/a",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "LIMITE"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true
+        },
+        {
+          "id": "fingir_demencia",
+          "nombre": "Fingir Demencia",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "EVASION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true
+        },
+        {
+          "id": "darse_cuenta",
+          "nombre": "Darse Cuenta",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3,
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "id": "terapia",
+          "nombre": "Terapia",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "charla_bar",
+          "nombre": "Charla de Bar con Amigos",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "contacto_cero",
+          "nombre": "Contacto Cero",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "PROTECCION"
+          ],
+          "escala": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "amor_propio",
+          "nombre": "Amor propio",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "PROTECCION"
+          ],
+          "escala": [
+            3
+          ]
+        },
+        {
+          "id": "amigos_razon",
+          "nombre": "Mis amigos tenían razón",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "BUSQUEDA"
+          ],
+          "escala": [
+            3
+          ]
+        }
+      ]
+    },
+    "cartas_v1_2.json": {
+      "_comentario": "Reglamento v1.2 (Migajeros_GDD_v1-2.md). Mazo fijo: las 72 cartas entran en todas las escalas (sin iconos 3+/4+/5+/6). 'escala' se mantiene como lista con una entrada por copia (todas 3) para compatibilidad con el motor. Las 4 Darse Cuenta comparten título y familia y se distinguen por 'sub'.",
+      "cartas": [
+        {
+          "id": "buenos_dias",
+          "nombre": "Mensaje de buenos días",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "MENSAJE"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+          "frase": "Buen día hermosa/o, ojalá hoy sí me contestes antes de las 9 de la noche."
+        },
+        {
+          "id": "te_extrano",
+          "nombre": "Te extraño",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "AFECTO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+          "frase": "Sé que nos vimos hace dos horas, pero ya siento un vacío existencial."
+        },
+        {
+          "id": "me_acorde",
+          "nombre": "Me acordé de vos",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "AFECTO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material para Caprichos y trueques (título distinto de «Te extraño»).",
+          "frase": "Vi este meme de un gatito triste y pensé automáticamente en lo nuestro."
+        },
+        {
+          "id": "cumplido",
+          "nombre": "Cumplido genérico",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "ELOGIO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+          "frase": "🔥🔥🔥 (Enviado a 14 historias seguidas a ver si alguna pica)."
+        },
+        {
+          "id": "sos_diferente",
+          "nombre": "Sos diferente",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "ELOGIO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material para Caprichos y trueques (título distinto de «Cumplido genérico»).",
+          "frase": "Nunca conecté así con nadie... desde el martes pasado."
+        },
+        {
+          "id": "regalo_minimo",
+          "nombre": "Regalo mínimo",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "REGALO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material para Caprichos. Pasiva: al entregarla en un Capricho, si te quedan menos de 3 cartas en mano, robá 1 carta.",
+          "frase": "Te traje un alfajor, ahora casémonos."
+        },
+        {
+          "id": "plan",
+          "nombre": "Plan que nunca se concreta",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "PLAN"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+          "frase": "Hay que vernos sí o sí esta semana, después hablamos bien qué día."
+        },
+        {
+          "id": "nota_voz",
+          "nombre": "Nota de voz de 7 minutos",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "CONVERSACION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+          "frase": "Perdón por el podcast, ponelo en x2 que te cuento un detallito."
+        },
+        {
+          "id": "foto_historias",
+          "nombre": "Foto juntos para historias",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "PUBLICO"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+          "frase": "Subí una foto de tu codo para que sepan que estoy con alguien."
+        },
+        {
+          "id": "mejores_amigos",
+          "nombre": "Subir a 'Mejores Amigos'",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "PUBLICO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material para Caprichos. Pasiva: en tu Inversión cuenta como 2 cartas de Atención para la Migaja por Insistidor.",
+          "frase": "Armé una lista de Mejores Amigos donde estás vos solo/a. Mirame."
+        },
+        {
+          "id": "llegue_bien",
+          "nombre": "Llegué bien",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "CUIDADO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+          "frase": "Nadie me preguntó si llegué vivo/a, pero aviso por las dudas."
+        },
+        {
+          "id": "ghosting",
+          "nombre": "Ghosting",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DISTANCIA"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "Acción: desaparecés y te extrañan. Ganá 1 Migaja del Banco y elegí un rival: pierde 1 Migaja (va al Banco).",
+          "frase": "La conversación venía re bien, así que procedo a desaparecer tres semanas."
+        },
+        {
+          "id": "love_bombing",
+          "nombre": "Love Bombing",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "INTENSIDAD"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Acción: ganá 2 Migajas del Banco, pero te re-enganchaste: meté 1 carta de tu mano en tu Inversión.",
+          "frase": "Ya elegí el nombre de nuestros tres hijos, ¿qué hacés el viernes?"
+        },
+        {
+          "id": "tortilla",
+          "nombre": "Dar Vuelta la Tortilla",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "MANIPULACION"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "Acción: mirá la mano de un rival, quedate 1 carta y dale 1 carta de tu mano a cambio.",
+          "frase": "Ah, ¿encima te enojás vos porque yo me olvidé de tu cumpleaños?"
+        },
+        {
+          "id": "breadcrumbing",
+          "nombre": "Breadcrumbing",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DOSIS"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Acción: ganá 1 Migaja del Banco. Hasta 2 rivales pierden 1 Migaja cada uno (van al Banco).",
+          "frase": "Le pongo un 'me gusta' cada veinte días para que no se olvide de mí."
+        },
+        {
+          "id": "celos",
+          "nombre": "Escena de Celos",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "CONTROL"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Acción: un rival elige: pierde 2 Migajas (van al Banco) o te muestra la mano y cambiás 1 carta suya por 1 tuya.",
+          "frase": "¿Quién es ese tal 'Banco Provincia' que te manda tantos mails?"
+        },
+        {
+          "id": "capturas",
+          "nombre": "Capturas al Grupo",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DRAMA"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Acción: ganá 1 Migaja del Banco. Elegí dos rivales: el que tenga más Migajas pierde 2 (van al Banco) y ambos intercambian 2 cartas de la mano al azar.",
+          "frase": "Chicos, miren lo que me acaba de poner, abro debate urgente."
+        },
+        {
+          "id": "volvi_ex",
+          "nombre": "Volví con mi ex",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "EX"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Acción: recuperá 1 carta de Histeriqueo del Archivo del Chat a tu mano y ganá 1 Migaja del Banco.",
+          "frase": "Borrón y cuenta nueva, esta vez seguro funciona."
+        },
+        {
+          "id": "rf_fantasma",
+          "nombre": "Red Flag: Actitud Fantasma",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DISTANCIA",
+            "SENAL"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "Acción: un rival pierde 2 Migajas (van al Banco) y mete 1 carta de su mano al azar en su Inversión. Salida: cuenta como Red Flag para Darse Cuenta. Si paga un Capricho, vuelve al mazo.",
+          "frase": "Desactivó la última conexión pero acaba de subir un TikTok."
+        },
+        {
+          "id": "rf_doble",
+          "nombre": "Red Flag: Doble Discurso",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "MANIPULACION",
+            "SENAL"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "Acción: barajá hasta 2 cartas de la Inversión de un rival al mazo y robale 1 carta al azar de la mano. Salida: cuenta como Red Flag para Darse Cuenta. Si paga un Capricho, vuelve al mazo.",
+          "frase": "Me dijo que no busca nada con nadie, pero con vos sí, pero sin compromiso."
+        },
+        {
+          "id": "rf_control",
+          "nombre": "Red Flag: Escena de Control",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "CONTROL",
+            "SENAL"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "Acción: el jugador con más Migajas pierde 2 (van al Banco); vos barajás 1 carta de tu Inversión al mazo o se la pasás a su Inversión. Salida: cuenta como Red Flag para Darse Cuenta. Si paga un Capricho, vuelve al mazo.",
+          "frase": "Mandame ubicación en tiempo real así sé que llegaste bien."
+        },
+        {
+          "id": "ocupado",
+          "nombre": "Estaba ocupado/a",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "EVASION"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "reaccion": true,
+          "regla": "⚡ Reacción: cuando una carta de Histeriqueo, Red Flag o «¡Amigo, Date Cuenta!» te elija, cancelá su efecto sobre vos.",
+          "frase": "Tuve una semana re complicada (estuve mirando el techo cuatro días)."
+        },
+        {
+          "id": "no_vi",
+          "nombre": "No vi el mensaje",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "EVASION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true,
+          "regla": "⚡ Reacción: cuando una carta te haga perder Migajas, evitá perder hasta 2.",
+          "frase": "Uh, me anda re mal WhatsApp, recién me entran todos los mensajes."
+        },
+        {
+          "id": "no_parece",
+          "nombre": "No es lo que parece",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "JUSTIFICACION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true,
+          "regla": "⚡ Reacción: cuando un efecto te saque, cambie o meta en tu Inversión una carta de tu mano, elegís vos cuál.",
+          "frase": "Es una prima lejana de parte de mi tío, te juro que nada que ver."
+        },
+        {
+          "id": "necesito_tiempo",
+          "nombre": "Necesito tiempo",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "LIMITE"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": false,
+          "regla": "En tu turno (1 acción): dejala boca arriba. Cancela la próxima carta rival que te apunte hasta tu próximo turno.",
+          "frase": "No sos vos, soy yo que necesito reencontrarme conmigo mismo/a."
+        },
+        {
+          "id": "no_listo",
+          "nombre": "No estoy listo/a",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "LIMITE"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true,
+          "regla": "⚡ Reacción: cuando otro jugador te pase cartas a tu Inversión, rechazalas (vuelven a su origen o al mazo) y robá 1 carta.",
+          "frase": "Me encantás, pero justo ahora estoy enfocado/a en mi crecimiento personal."
+        },
+        {
+          "id": "fingir_demencia",
+          "nombre": "Fingir Demencia",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "EVASION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true,
+          "regla": "⚡ Reacción: cancelá cualquier efecto rival que te haga perder Migajas y robá 1 carta. En Caprichos cuenta como cualquier etiqueta de Excusa.",
+          "frase": "¿Que anoche te mandé 18 audios llorando? Jaja, me habrán hackeado."
+        },
+        {
+          "id": "darse_cuenta",
+          "sub": "usando",
+          "subtitulo": "«¡Amigo, te está usando!»",
+          "nombre": "Darse Cuenta",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "Modo A — Victoria: cumplí los requisitos de tu escala y ganás. Modo B — «¡Amigo, te está usando!»: el objetivo elige. NEGARSE: gana 1 Migaja del Banco y mete 2 cartas de su mano en su Inversión. ACEPTAR: pierde 3 Migajas al Banco y baraja hasta 2 cartas de su Inversión al mazo.",
+          "frase": "Salí de ahí, maravilla."
+        },
+        {
+          "id": "darse_cuenta",
+          "sub": "visto",
+          "subtitulo": "«¡Amigo, te clavó el visto!»",
+          "nombre": "Darse Cuenta",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "Modo A — Victoria: cumplí los requisitos de tu escala y ganás. Modo B — «¡Amigo, te clavó el visto!»: el objetivo elige. NEGARSE: mete 1 carta de su mano en su Inversión y descarta 1 al azar. ACEPTAR: pierde 2 Migajas al Banco y baraja 1 carta de su Inversión al mazo.",
+          "frase": "Dos tildes azules desde el martes. No es mala señal, es LA señal."
+        },
+        {
+          "id": "darse_cuenta",
+          "sub": "capturas",
+          "subtitulo": "«¡Amigo, mirá las capturas!»",
+          "nombre": "Darse Cuenta",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "Modo A — Victoria: cumplí los requisitos de tu escala y ganás. Modo B — «¡Amigo, mirá las capturas!»: el objetivo elige. NEGARSE: te da 1 carta de su mano (la elige él) y mete 1 carta de su mano en su Inversión. ACEPTAR: pierde 2 Migajas al Banco.",
+          "frase": "Hice zoom, subrayé en rojo y lo mandé al grupo. Mirá."
+        },
+        {
+          "id": "darse_cuenta",
+          "sub": "grupo",
+          "subtitulo": "«¡Amigo, el grupo opina!»",
+          "nombre": "Darse Cuenta",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "Modo A — Victoria: cumplí los requisitos de tu escala y ganás. Modo B — «¡Amigo, el grupo opina!»: el objetivo elige. NEGARSE: gana 2 Migajas del Banco y mete 3 cartas de su mano en su Inversión. ACEPTAR: pierde 3 Migajas al Banco y baraja toda su Inversión al mazo.",
+          "frase": "Votamos 7 a 0. Hasta tu mamá votó."
+        },
+        {
+          "id": "terapia",
+          "nombre": "Terapia",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "Acción: elegí. Vos: barajá hasta 3 cartas de tu Inversión al mazo y pagá 1 Migaja al Banco (la sesión se cobra). Otro jugador: baraja hasta 3 cartas de su Inversión al mazo y pierde 1 Migaja al Banco. En ambos casos robás 1 carta.",
+          "frase": "Mi psicólogo/a ya te conoce por nombre, apellido y signo del zodíaco."
+        },
+        {
+          "id": "charla_bar",
+          "nombre": "Charla de Bar con Amigos",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Acción: elegí. Intercambiá hasta 2 cartas de tu Inversión con las de otro jugador; o barajá 2 cartas de tu Inversión al mazo, pagá la ronda (1 Migaja al Banco) y robá 1 carta.",
+          "frase": "Escuchame una cosa: no te dejó en visto sin querer, está con otro/a."
+        },
+        {
+          "id": "contacto_cero",
+          "nombre": "Contacto Cero",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "PROTECCION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Acción: barajá hasta 2 cartas de tu Inversión al mazo y devolvé 1 Migaja al Banco. Hasta tu próximo turno nadie puede apuntarte ni darte Migajas.",
+          "frase": "Silencié historias, archivé el chat y borré el número. Soy inimputable."
+        },
+        {
+          "id": "amor_propio",
+          "nombre": "Amor propio",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "PROTECCION"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "Acción: barajá hasta 3 cartas de tu Inversión al mazo, devolvé 2 Migajas al Banco y robá 2 cartas.",
+          "frase": "Hoy me invité a comer a mí mismo/a y la pasé bárbaro."
+        },
+        {
+          "id": "amigos_razon",
+          "nombre": "Mis amigos tenían razón",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "BUSQUEDA"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "Acción: mirá las 4 primeras cartas del mazo, quedate 1 y poné las demás en el fondo en el orden que quieras.",
+          "frase": "Odio cuando el grupo de WhatsApp acierta el pronóstico completo."
+        }
+      ]
+    },
+    "cartas_v1_3.json": {
+      "_comentario": "Reglamento v1.3 (Migajeros_GDD_v1-2.md, revisión 1.3). Mazo fijo de 72. Cada carta: icono + etiqueta + regla corta + frase. 'efecto' = lista de operaciones declarativas (ver migajeros/efectos_declarativos.py); 'codigo' = efecto en Python (efectos_v1_2.py / efectos.py). Las 4 Darse Cuenta comparten título y se distinguen por 'sub'.",
+      "cartas": [
+        {
+          "id": "buenos_dias",
+          "nombre": "Mensaje de buenos días",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "MENSAJE"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material de Caprichos y trueques.",
+          "frase": "Buen día hermosa/o, ojalá hoy sí me contestes antes de las 9 de la noche.",
+          "icono": "☕"
+        },
+        {
+          "id": "te_extrano",
+          "nombre": "Te extraño",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "AFECTO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material de Caprichos y trueques.",
+          "frase": "Sé que nos vimos hace dos horas, pero ya siento un vacío existencial.",
+          "icono": "🥺"
+        },
+        {
+          "id": "me_acorde",
+          "nombre": "Me acordé de vos",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "AFECTO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material de Caprichos y trueques.",
+          "frase": "Vi este meme de un gatito triste y pensé automáticamente en lo nuestro.",
+          "icono": "🐱"
+        },
+        {
+          "id": "cumplido",
+          "nombre": "Cumplido genérico",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "ELOGIO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material de Caprichos y trueques.",
+          "frase": "🔥🔥🔥 (Enviado a 14 historias seguidas a ver si alguna pica).",
+          "icono": "🔥"
+        },
+        {
+          "id": "sos_diferente",
+          "nombre": "Sos diferente",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "ELOGIO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material de Caprichos y trueques.",
+          "frase": "Nunca conecté así con nadie... desde el martes pasado.",
+          "icono": "🏆"
+        },
+        {
+          "id": "regalo_minimo",
+          "nombre": "Regalo mínimo",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "REGALO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Al pagar un Capricho con ella, si te quedan menos de 3 cartas, robá 1.",
+          "frase": "Te traje un alfajor, ahora casémonos.",
+          "icono": "🍫"
+        },
+        {
+          "id": "plan",
+          "nombre": "Plan que nunca se concreta",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "PLAN"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material de Caprichos y trueques.",
+          "frase": "Hay que vernos sí o sí esta semana, después hablamos bien qué día.",
+          "icono": "📅"
+        },
+        {
+          "id": "nota_voz",
+          "nombre": "Nota de voz de 7 minutos",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "CONVERSACION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material de Caprichos y trueques.",
+          "frase": "Perdón por el podcast, ponelo en x2 que te cuento un detallito.",
+          "icono": "🎙️"
+        },
+        {
+          "id": "foto_historias",
+          "nombre": "Foto juntos para historias",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "PUBLICO"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "Material de Caprichos y trueques.",
+          "frase": "Subí una foto de tu codo para que sepan que estoy con alguien.",
+          "icono": "📸"
+        },
+        {
+          "id": "mejores_amigos",
+          "nombre": "Subir a 'Mejores Amigos'",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "PUBLICO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "En tu Inversión cuenta como 2 Atención para la renta.",
+          "frase": "Armé una lista de Mejores Amigos donde estás vos solo/a. Mirame.",
+          "icono": "💚"
+        },
+        {
+          "id": "llegue_bien",
+          "nombre": "Llegué bien",
+          "familia": "ATENCION",
+          "etiquetas": [
+            "CUIDADO"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Material de Caprichos y trueques.",
+          "frase": "Nadie me preguntó si llegué vivo/a, pero aviso por las dudas.",
+          "icono": "🏠"
+        },
+        {
+          "id": "ghosting",
+          "nombre": "Ghosting",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DISTANCIA"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "Ganá 1 🍞. Un rival pierde 1 🍞.",
+          "frase": "La conversación venía re bien, así que procedo a desaparecer tres semanas.",
+          "icono": "👻",
+          "efecto": [
+            {
+              "op": "ganar",
+              "n": 1
+            },
+            {
+              "op": "atacar",
+              "a": "rival",
+              "efecto": [
+                {
+                  "op": "perder",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "love_bombing",
+          "nombre": "Love Bombing",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "INTENSIDAD"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Ganá 2 🍞 y meté 1 carta de tu mano en tu Inversión.",
+          "frase": "Ya elegí el nombre de nuestros tres hijos, ¿qué hacés el viernes?",
+          "icono": "💘",
+          "efecto": [
+            {
+              "op": "ganar",
+              "n": 2
+            },
+            {
+              "op": "invertir",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "id": "tortilla",
+          "nombre": "Dar Vuelta la Tortilla",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "MANIPULACION"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "Mirá la mano de un rival: llevate 1 carta y dale 1 tuya.",
+          "frase": "Ah, ¿encima te enojás vos porque yo me olvidé de tu cumpleaños?",
+          "icono": "🍳",
+          "codigo": "v1_2"
+        },
+        {
+          "id": "breadcrumbing",
+          "nombre": "Breadcrumbing",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DOSIS"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Ganá 1 🍞. Hasta 2 rivales pierden 1 🍞.",
+          "frase": "Le pongo un 'me gusta' cada veinte días para que no se olvide de mí.",
+          "icono": "🥖",
+          "efecto": [
+            {
+              "op": "ganar",
+              "n": 1
+            },
+            {
+              "op": "atacar",
+              "a": "rivales",
+              "efecto": [
+                {
+                  "op": "perder",
+                  "n": 1
+                }
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "id": "celos",
+          "nombre": "Escena de Celos",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "CONTROL"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Un rival elige: pierde 2 🍞 o cambiás 1 carta suya por 1 tuya.",
+          "frase": "¿Quién es ese tal 'Banco Provincia' que te manda tantos mails?",
+          "icono": "🔭",
+          "codigo": "v1_2"
+        },
+        {
+          "id": "capturas",
+          "nombre": "Capturas al Grupo",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DRAMA"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Ganá 1 🍞. De dos rivales, el más rico pierde 2 🍞; ellos cambian 2 cartas al azar.",
+          "frase": "Chicos, miren lo que me acaba de poner, abro debate urgente.",
+          "icono": "📱",
+          "codigo": "v1_2"
+        },
+        {
+          "id": "volvi_ex",
+          "nombre": "Volví con mi ex",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "EX"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Recuperá 1 Histeriqueo del Archivo y ganá 1 🍞.",
+          "frase": "Borrón y cuenta nueva, esta vez seguro funciona.",
+          "icono": "🪨",
+          "efecto": [
+            {
+              "op": "recuperar",
+              "familia": "HISTERIQUEO"
+            },
+            {
+              "op": "ganar",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "id": "rf_fantasma",
+          "nombre": "Red Flag: Actitud Fantasma",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "DISTANCIA",
+            "SENAL"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "Un rival pierde 2 🍞 y mete 1 carta de su mano al azar en su Inversión.",
+          "frase": "Desactivó la última conexión pero acaba de subir un TikTok.",
+          "icono": "🚩",
+          "efecto": [
+            {
+              "op": "atacar",
+              "a": "rival",
+              "efecto": [
+                {
+                  "op": "perder",
+                  "n": 2
+                },
+                {
+                  "op": "invertir_azar",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rf_doble",
+          "nombre": "Red Flag: Doble Discurso",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "MANIPULACION",
+            "SENAL"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "Barajá 2 cartas de la Inversión de un rival y sacale 1 carta al azar.",
+          "frase": "Me dijo que no busca nada con nadie, pero con vos sí, pero sin compromiso.",
+          "icono": "🚩",
+          "efecto": [
+            {
+              "op": "atacar",
+              "a": "rival",
+              "efecto": [
+                {
+                  "op": "limpiar",
+                  "n": 2
+                },
+                {
+                  "op": "quitar_carta",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rf_control",
+          "nombre": "Red Flag: Escena de Control",
+          "familia": "HISTERIQUEO",
+          "etiquetas": [
+            "CONTROL",
+            "SENAL"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "El líder pierde 2 🍞. Barajá 1 carta de tu Inversión o pasásela a la suya.",
+          "frase": "Mandame ubicación en tiempo real así sé que llegaste bien.",
+          "icono": "🚩",
+          "codigo": "v1_2"
+        },
+        {
+          "id": "ocupado",
+          "nombre": "Estaba ocupado/a",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "EVASION"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "reaccion": true,
+          "regla": "⚡ Cancelá un Histeriqueo, Red Flag o «¡Amigo!» que te apunte.",
+          "frase": "Tuve una semana re complicada (estuve mirando el techo cuatro días).",
+          "icono": "🏃",
+          "codigo": "v1_2"
+        },
+        {
+          "id": "no_vi",
+          "nombre": "No vi el mensaje",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "EVASION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true,
+          "regla": "⚡ Perdé hasta 2 🍞 menos.",
+          "frase": "Uh, me anda re mal WhatsApp, recién me entran todos los mensajes.",
+          "icono": "📵",
+          "codigo": "v1_2"
+        },
+        {
+          "id": "no_parece",
+          "nombre": "No es lo que parece",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "JUSTIFICACION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true,
+          "regla": "⚡ Si te sacan o mueven una carta de la mano, elegís vos cuál.",
+          "frase": "Es una prima lejana de parte de mi tío, te juro que nada que ver.",
+          "icono": "🙈",
+          "codigo": "v1_2"
+        },
+        {
+          "id": "necesito_tiempo",
+          "nombre": "Necesito tiempo",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "LIMITE"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": false,
+          "regla": "Tu turno: dejala frente a vos. Cancela la próxima carta que te apunte.",
+          "frase": "No sos vos, soy yo que necesito reencontrarme conmigo mismo/a.",
+          "icono": "⏳",
+          "codigo": "v1_2"
+        },
+        {
+          "id": "no_listo",
+          "nombre": "No estoy listo/a",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "LIMITE"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true,
+          "regla": "⚡ Rechazá cartas que te pasen a tu Inversión y robá 1.",
+          "frase": "Me encantás, pero justo ahora estoy enfocado/a en mi crecimiento personal.",
+          "icono": "🪟",
+          "codigo": "v1_2"
+        },
+        {
+          "id": "fingir_demencia",
+          "nombre": "Fingir Demencia",
+          "familia": "EXCUSAS",
+          "etiquetas": [
+            "EVASION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "reaccion": true,
+          "regla": "⚡ Cancelá una pérdida de 🍞 y robá 1. Vale como cualquier Excusa.",
+          "frase": "¿Que anoche te mandé 18 audios llorando? Jaja, me habrán hackeado.",
+          "icono": "🥳",
+          "codigo": "v1_2"
+        },
+        {
+          "id": "darse_cuenta",
+          "sub": "usando",
+          "subtitulo": "«¡Amigo, te está usando!»",
+          "nombre": "Darse Cuenta",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: la carta de arriba del mazo va boca abajo a tu Inversión. ACEPTAR: perdé 3 🍞 y barajá 2 de tu Inversión.",
+          "frase": "Salí de ahí, maravilla.",
+          "icono": "💡",
+          "efecto": [
+            {
+              "op": "atacar",
+              "a": "rival",
+              "efecto": [
+                {
+                  "op": "dilema",
+                  "negarse": [
+                    {
+                      "op": "invertir_mazo",
+                      "n": 1
+                    }
+                  ],
+                  "aceptar": [
+                    {
+                      "op": "perder",
+                      "n": 3
+                    },
+                    {
+                      "op": "limpiar",
+                      "n": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "reservar_para_salida": true
+        },
+        {
+          "id": "darse_cuenta",
+          "sub": "visto",
+          "subtitulo": "«¡Amigo, te clavó el visto!»",
+          "nombre": "Darse Cuenta",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: la carta de arriba del mazo va boca abajo a tu Inversión y descartás 1 al azar. ACEPTAR: perdé 2 🍞.",
+          "frase": "Dos tildes azules desde el martes. No es mala señal, es LA señal.",
+          "icono": "💡",
+          "efecto": [
+            {
+              "op": "atacar",
+              "a": "rival",
+              "efecto": [
+                {
+                  "op": "dilema",
+                  "negarse": [
+                    {
+                      "op": "invertir_mazo",
+                      "n": 1
+                    },
+                    {
+                      "op": "descartar",
+                      "n": 1
+                    }
+                  ],
+                  "aceptar": [
+                    {
+                      "op": "perder",
+                      "n": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "reservar_para_salida": true
+        },
+        {
+          "id": "darse_cuenta",
+          "sub": "capturas",
+          "subtitulo": "«¡Amigo, mirá las capturas!»",
+          "nombre": "Darse Cuenta",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: dale 1 carta de tu mano (elegís vos). ACEPTAR: perdé 2 🍞 y barajá 1 de tu Inversión.",
+          "frase": "Hice zoom, subrayé en rojo y lo mandé al grupo. Mirá.",
+          "icono": "💡",
+          "efecto": [
+            {
+              "op": "atacar",
+              "a": "rival",
+              "efecto": [
+                {
+                  "op": "dilema",
+                  "negarse": [
+                    {
+                      "op": "dar_carta",
+                      "n": 1
+                    }
+                  ],
+                  "aceptar": [
+                    {
+                      "op": "perder",
+                      "n": 2
+                    },
+                    {
+                      "op": "limpiar",
+                      "n": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "reservar_para_salida": true
+        },
+        {
+          "id": "darse_cuenta",
+          "sub": "grupo",
+          "subtitulo": "«¡Amigo, el grupo opina!»",
+          "nombre": "Darse Cuenta",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: ganá 1 🍞 y las 3 de arriba del mazo van boca abajo a tu Inversión. ACEPTAR: perdé 4 🍞, barajá toda tu Inversión y robá 1.",
+          "frase": "Votamos 7 a 0. Hasta tu mamá votó.",
+          "icono": "💡",
+          "efecto": [
+            {
+              "op": "atacar",
+              "a": "rival",
+              "efecto": [
+                {
+                  "op": "dilema",
+                  "negarse": [
+                    {
+                      "op": "ganar",
+                      "n": 1
+                    },
+                    {
+                      "op": "invertir_mazo",
+                      "n": 3
+                    }
+                  ],
+                  "aceptar": [
+                    {
+                      "op": "perder",
+                      "n": 4
+                    },
+                    {
+                      "op": "limpiar",
+                      "n": 99
+                    },
+                    {
+                      "op": "robar",
+                      "n": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "reservar_para_salida": true
+        },
+        {
+          "id": "terapia",
+          "nombre": "Terapia",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3,
+            3,
+            3
+          ],
+          "regla": "Barajá 3 de tu Inversión y pagá 1 🍞, o un rival baraja 3 de la suya y pierde 1 🍞. Robá 1.",
+          "frase": "Mi psicólogo/a ya te conoce por nombre, apellido y signo del zodíaco.",
+          "icono": "🛋️",
+          "efecto": [
+            {
+              "op": "elegir",
+              "opciones": [
+                [
+                  {
+                    "op": "limpiar",
+                    "n": 3
+                  },
+                  {
+                    "op": "pagar",
+                    "n": 1
+                  },
+                  {
+                    "op": "robar",
+                    "n": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "atacar",
+                    "a": "rival",
+                    "efecto": [
+                      {
+                        "op": "limpiar",
+                        "n": 3
+                      },
+                      {
+                        "op": "perder",
+                        "n": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "robar",
+                    "n": 1
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "charla_bar",
+          "nombre": "Charla de Bar con Amigos",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "SALIDA"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Cambiá 2 cartas de tu Inversión con otro, o barajá 2, pagá 1 🍞 y robá 1.",
+          "frase": "Escuchame una cosa: no te dejó en visto sin querer, está con otro/a.",
+          "icono": "🍺",
+          "codigo": "v1_2"
+        },
+        {
+          "id": "contacto_cero",
+          "nombre": "Contacto Cero",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "PROTECCION"
+          ],
+          "escala": [
+            3,
+            3
+          ],
+          "regla": "Barajá 2 de tu Inversión y pagá 1 🍞. Nadie te apunta hasta tu turno.",
+          "frase": "Silencié historias, archivé el chat y borré el número. Soy inimputable.",
+          "icono": "🔒",
+          "efecto": [
+            {
+              "op": "limpiar",
+              "n": 2
+            },
+            {
+              "op": "pagar",
+              "n": 1
+            },
+            {
+              "op": "proteger"
+            }
+          ]
+        },
+        {
+          "id": "amor_propio",
+          "nombre": "Amor propio",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "PROTECCION"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "Barajá 3 de tu Inversión, pagá 2 🍞 y robá 2.",
+          "frase": "Hoy me invité a comer a mí mismo/a y la pasé bárbaro.",
+          "icono": "🤗",
+          "efecto": [
+            {
+              "op": "limpiar",
+              "n": 3
+            },
+            {
+              "op": "pagar",
+              "n": 2
+            },
+            {
+              "op": "robar",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "id": "amigos_razon",
+          "nombre": "Mis amigos tenían razón",
+          "familia": "REALIDAD",
+          "etiquetas": [
+            "BUSQUEDA"
+          ],
+          "escala": [
+            3
+          ],
+          "regla": "Mirá 4 del mazo, quedate 1, el resto al fondo.",
+          "frase": "Odio cuando el grupo de WhatsApp acierta el pronóstico completo.",
+          "icono": "🙄",
+          "codigo": "v1_2"
+        }
+      ]
+    },
+    "conquistas.json": {
+      "_comentario": "GDD v1.1 sección 6. Requisito: {familia o etiqueta: cantidad}; 'distintas' = títulos distintos (default, ver revisiones). v1.3: 'dificultad' = la impresa en v1.1; 'dificultad_medida' (1-5) sale de simular v1_3_oficial con la Conquista fija (3200 partidas, 3-6J) según las Migajas de Caprichos por turno: ≥2,2 → 1; 1,95-2,2 → 2; 1,7-1,95 → 3; 1,35-1,7 → 4; <1,35 → 5. La Manía Recaída del Ex en v1.3 paga 2 menos (parámetro recaida_descuento).",
+      "conquistas": [
+        {
+          "id": "reina_visto",
+          "nombre": "La Reina del Visto",
+          "dificultad": 2,
+          "mania": "desinteres_selectivo",
+          "caprichos": [
+            {
+              "pide": {
+                "ATENCION": 2
+              },
+              "distintas": true,
+              "incluye_etiqueta": [
+                "MENSAJE",
+                "CONVERSACION"
+              ],
+              "paga": 4
+            },
+            {
+              "pide": {
+                "ATENCION": 1,
+                "EXCUSAS": 1
+              },
+              "paga": 4
+            },
+            {
+              "pide": {
+                "DISTANCIA": 1,
+                "ATENCION": 1
+              },
+              "paga": 5
+            }
+          ],
+          "dificultad_medida": 4,
+          "medicion": {
+            "migajas_capricho_por_turno": 1.47,
+            "caprichos_por_turno": 0.354,
+            "rondas": 10.2,
+            "rey": 52.1,
+            "dc": 47.8
+          }
+        },
+        {
+          "id": "love_bomber",
+          "nombre": "El Love Bomber",
+          "dificultad": 2,
+          "mania": "montana_rusa",
+          "caprichos": [
+            {
+              "pide": {
+                "ATENCION": 2
+              },
+              "distintas": true,
+              "paga": 4
+            },
+            {
+              "pide": {
+                "REGALO": 1,
+                "ELOGIO": 1
+              },
+              "paga": 5
+            },
+            {
+              "pide": {
+                "ATENCION": 3
+              },
+              "distintas": true,
+              "paga": 7
+            }
+          ],
+          "dificultad_medida": 5,
+          "medicion": {
+            "migajas_capricho_por_turno": 1.09,
+            "caprichos_por_turno": 0.25,
+            "rondas": 9.37,
+            "rey": 65.4,
+            "dc": 34.6
+          }
+        },
+        {
+          "id": "casi_algo",
+          "nombre": "El Casi Algo",
+          "dificultad": 4,
+          "mania": "idas_y_vueltas",
+          "caprichos": [
+            {
+              "pide": {
+                "ATENCION": 1,
+                "EXCUSAS": 1
+              },
+              "paga": 4
+            },
+            {
+              "pide": {
+                "ATENCION": 1,
+                "HISTERIQUEO": 1,
+                "EXCUSAS": 1
+              },
+              "paga": 6
+            },
+            {
+              "pide": {
+                "EXCUSAS": 2,
+                "ATENCION": 1
+              },
+              "distintas_en": "EXCUSAS",
+              "paga": 6
+            }
+          ],
+          "dificultad_medida": 2,
+          "medicion": {
+            "migajas_capricho_por_turno": 2.11,
+            "caprichos_por_turno": 0.414,
+            "rondas": 7.48,
+            "rey": 78.6,
+            "dc": 21.3
+          }
+        },
+        {
+          "id": "adicto_likes",
+          "nombre": "El/La Adicto/a a los Likes",
+          "dificultad": 3,
+          "mania": "peaje_validacion",
+          "caprichos": [
+            {
+              "pide": {
+                "ELOGIO|PUBLICO": 2
+              },
+              "paga": 4
+            },
+            {
+              "pide": {
+                "PUBLICO": 1,
+                "ATENCION": 1
+              },
+              "paga": 5
+            },
+            {
+              "pide": {
+                "ATENCION": 2,
+                "HISTERIQUEO": 1
+              },
+              "paga": 6
+            }
+          ],
+          "dificultad_medida": 5,
+          "medicion": {
+            "migajas_capricho_por_turno": 1.25,
+            "caprichos_por_turno": 0.222,
+            "rondas": 9.26,
+            "rey": 69.8,
+            "dc": 30.2
+          }
+        },
+        {
+          "id": "ex_vuelve",
+          "nombre": "El Ex que Vuelve",
+          "dificultad": 3,
+          "mania": "recaida",
+          "caprichos": [
+            {
+              "pide": {
+                "HISTERIQUEO": 1,
+                "ATENCION": 1
+              },
+              "paga": 4
+            },
+            {
+              "pide": {
+                "EX|DISTANCIA": 1,
+                "EXCUSAS": 1,
+                "ATENCION": 1
+              },
+              "paga": 6
+            },
+            {
+              "pide": {
+                "HISTERIQUEO": 2,
+                "ATENCION": 1
+              },
+              "distintas_en": "HISTERIQUEO",
+              "paga": 7
+            }
+          ],
+          "dificultad_medida": 1,
+          "medicion": {
+            "migajas_capricho_por_turno": 2.3,
+            "caprichos_por_turno": 0.518,
+            "rondas": 7.65,
+            "rey": 78.1,
+            "dc": 21.9
+          }
+        },
+        {
+          "id": "vueltero",
+          "nombre": "El/La Vueltero/a",
+          "dificultad": 4,
+          "mania": "premio_consuelo",
+          "caprichos": [
+            {
+              "pide": {
+                "HISTERIQUEO": 2
+              },
+              "distintas": true,
+              "paga": 4
+            },
+            {
+              "pide": {
+                "HISTERIQUEO": 1,
+                "ATENCION": 1
+              },
+              "paga": 4
+            },
+            {
+              "pide": {
+                "HISTERIQUEO": 1,
+                "ATENCION": 1,
+                "EXCUSAS": 1
+              },
+              "paga": 6
+            }
+          ],
+          "dificultad_medida": 2,
+          "medicion": {
+            "migajas_capricho_por_turno": 2.06,
+            "caprichos_por_turno": 0.415,
+            "rondas": 7.54,
+            "rey": 79.9,
+            "dc": 20.1
+          }
+        },
+        {
+          "id": "inalcanzable",
+          "nombre": "El/La Inalcanzable",
+          "dificultad": 5,
+          "mania": "cotizacion_alta",
+          "caprichos": [
+            {
+              "pide": {
+                "DISTANCIA": 1,
+                "ATENCION": 1
+              },
+              "paga": 5
+            },
+            {
+              "pide": {
+                "HISTERIQUEO": 2,
+                "ATENCION": 1
+              },
+              "distintas_en": "HISTERIQUEO",
+              "paga": 7
+            },
+            {
+              "pide": {
+                "DISTANCIA": 1,
+                "EXCUSAS": 1,
+                "ATENCION": 1
+              },
+              "paga": 6
+            }
+          ],
+          "dificultad_medida": 3,
+          "medicion": {
+            "migajas_capricho_por_turno": 1.83,
+            "caprichos_por_turno": 0.289,
+            "rondas": 7.63,
+            "rey": 82.5,
+            "dc": 17.4
+          }
+        },
+        {
+          "id": "nada_serio",
+          "nombre": "No Busco Nada Serio",
+          "dificultad": 3,
+          "mania": "fobia_compromiso",
+          "caprichos": [
+            {
+              "pide": {
+                "ATENCION": 1,
+                "EXCUSAS": 1
+              },
+              "paga": 4
+            },
+            {
+              "pide": {
+                "EXCUSAS": 2,
+                "ATENCION": 1
+              },
+              "distintas_en": "EXCUSAS",
+              "paga": 6
+            },
+            {
+              "pide": {
+                "ATENCION": 1,
+                "HISTERIQUEO": 1,
+                "EXCUSAS": 1
+              },
+              "paga": 6
+            }
+          ],
+          "dificultad_medida": 4,
+          "medicion": {
+            "migajas_capricho_por_turno": 1.6,
+            "caprichos_por_turno": 0.308,
+            "rondas": 10.98,
+            "rey": 47.7,
+            "dc": 52.2
+          }
+        }
+      ]
+    }
+  }
+}

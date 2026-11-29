@@ -1,0 +1,526 @@
+{
+  "_comentario": "Reglamento v1.2 (Migajeros_GDD_v1-2.md). Mazo fijo: las 72 cartas entran en todas las escalas (sin iconos 3+/4+/5+/6). 'escala' se mantiene como lista con una entrada por copia (todas 3) para compatibilidad con el motor. Las 4 Darse Cuenta comparten título y familia y se distinguen por 'sub'.",
+  "cartas": [
+    {
+      "id": "buenos_dias",
+      "nombre": "Mensaje de buenos días",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "MENSAJE"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+      "frase": "Buen día hermosa/o, ojalá hoy sí me contestes antes de las 9 de la noche."
+    },
+    {
+      "id": "te_extrano",
+      "nombre": "Te extraño",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "AFECTO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+      "frase": "Sé que nos vimos hace dos horas, pero ya siento un vacío existencial."
+    },
+    {
+      "id": "me_acorde",
+      "nombre": "Me acordé de vos",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "AFECTO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material para Caprichos y trueques (título distinto de «Te extraño»).",
+      "frase": "Vi este meme de un gatito triste y pensé automáticamente en lo nuestro."
+    },
+    {
+      "id": "cumplido",
+      "nombre": "Cumplido genérico",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "ELOGIO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+      "frase": "🔥🔥🔥 (Enviado a 14 historias seguidas a ver si alguna pica)."
+    },
+    {
+      "id": "sos_diferente",
+      "nombre": "Sos diferente",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "ELOGIO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material para Caprichos y trueques (título distinto de «Cumplido genérico»).",
+      "frase": "Nunca conecté así con nadie... desde el martes pasado."
+    },
+    {
+      "id": "regalo_minimo",
+      "nombre": "Regalo mínimo",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "REGALO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material para Caprichos. Pasiva: al entregarla en un Capricho, si te quedan menos de 3 cartas en mano, robá 1 carta.",
+      "frase": "Te traje un alfajor, ahora casémonos."
+    },
+    {
+      "id": "plan",
+      "nombre": "Plan que nunca se concreta",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "PLAN"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+      "frase": "Hay que vernos sí o sí esta semana, después hablamos bien qué día."
+    },
+    {
+      "id": "nota_voz",
+      "nombre": "Nota de voz de 7 minutos",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "CONVERSACION"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+      "frase": "Perdón por el podcast, ponelo en x2 que te cuento un detallito."
+    },
+    {
+      "id": "foto_historias",
+      "nombre": "Foto juntos para historias",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "PUBLICO"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+      "frase": "Subí una foto de tu codo para que sepan que estoy con alguien."
+    },
+    {
+      "id": "mejores_amigos",
+      "nombre": "Subir a 'Mejores Amigos'",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "PUBLICO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material para Caprichos. Pasiva: en tu Inversión cuenta como 2 cartas de Atención para la Migaja por Insistidor.",
+      "frase": "Armé una lista de Mejores Amigos donde estás vos solo/a. Mirame."
+    },
+    {
+      "id": "llegue_bien",
+      "nombre": "Llegué bien",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "CUIDADO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material para Caprichos y trueques. Suma al montón de Atención de tu Inversión.",
+      "frase": "Nadie me preguntó si llegué vivo/a, pero aviso por las dudas."
+    },
+    {
+      "id": "ghosting",
+      "nombre": "Ghosting",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "DISTANCIA"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "Acción: desaparecés y te extrañan. Ganá 1 Migaja del Banco y elegí un rival: pierde 1 Migaja (va al Banco).",
+      "frase": "La conversación venía re bien, así que procedo a desaparecer tres semanas."
+    },
+    {
+      "id": "love_bombing",
+      "nombre": "Love Bombing",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "INTENSIDAD"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Acción: ganá 2 Migajas del Banco, pero te re-enganchaste: meté 1 carta de tu mano en tu Inversión.",
+      "frase": "Ya elegí el nombre de nuestros tres hijos, ¿qué hacés el viernes?"
+    },
+    {
+      "id": "tortilla",
+      "nombre": "Dar Vuelta la Tortilla",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "MANIPULACION"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "Acción: mirá la mano de un rival, quedate 1 carta y dale 1 carta de tu mano a cambio.",
+      "frase": "Ah, ¿encima te enojás vos porque yo me olvidé de tu cumpleaños?"
+    },
+    {
+      "id": "breadcrumbing",
+      "nombre": "Breadcrumbing",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "DOSIS"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Acción: ganá 1 Migaja del Banco. Hasta 2 rivales pierden 1 Migaja cada uno (van al Banco).",
+      "frase": "Le pongo un 'me gusta' cada veinte días para que no se olvide de mí."
+    },
+    {
+      "id": "celos",
+      "nombre": "Escena de Celos",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "CONTROL"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Acción: un rival elige: pierde 2 Migajas (van al Banco) o te muestra la mano y cambiás 1 carta suya por 1 tuya.",
+      "frase": "¿Quién es ese tal 'Banco Provincia' que te manda tantos mails?"
+    },
+    {
+      "id": "capturas",
+      "nombre": "Capturas al Grupo",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "DRAMA"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Acción: ganá 1 Migaja del Banco. Elegí dos rivales: el que tenga más Migajas pierde 2 (van al Banco) y ambos intercambian 2 cartas de la mano al azar.",
+      "frase": "Chicos, miren lo que me acaba de poner, abro debate urgente."
+    },
+    {
+      "id": "volvi_ex",
+      "nombre": "Volví con mi ex",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "EX"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Acción: recuperá 1 carta de Histeriqueo del Archivo del Chat a tu mano y ganá 1 Migaja del Banco.",
+      "frase": "Borrón y cuenta nueva, esta vez seguro funciona."
+    },
+    {
+      "id": "rf_fantasma",
+      "nombre": "Red Flag: Actitud Fantasma",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "DISTANCIA",
+        "SENAL"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "Acción: un rival pierde 2 Migajas (van al Banco) y mete 1 carta de su mano al azar en su Inversión. Salida: cuenta como Red Flag para Darse Cuenta. Si paga un Capricho, vuelve al mazo.",
+      "frase": "Desactivó la última conexión pero acaba de subir un TikTok."
+    },
+    {
+      "id": "rf_doble",
+      "nombre": "Red Flag: Doble Discurso",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "MANIPULACION",
+        "SENAL"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "Acción: barajá hasta 2 cartas de la Inversión de un rival al mazo y robale 1 carta al azar de la mano. Salida: cuenta como Red Flag para Darse Cuenta. Si paga un Capricho, vuelve al mazo.",
+      "frase": "Me dijo que no busca nada con nadie, pero con vos sí, pero sin compromiso."
+    },
+    {
+      "id": "rf_control",
+      "nombre": "Red Flag: Escena de Control",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "CONTROL",
+        "SENAL"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "Acción: el jugador con más Migajas pierde 2 (van al Banco); vos barajás 1 carta de tu Inversión al mazo o se la pasás a su Inversión. Salida: cuenta como Red Flag para Darse Cuenta. Si paga un Capricho, vuelve al mazo.",
+      "frase": "Mandame ubicación en tiempo real así sé que llegaste bien."
+    },
+    {
+      "id": "ocupado",
+      "nombre": "Estaba ocupado/a",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "EVASION"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "reaccion": true,
+      "regla": "⚡ Reacción: cuando una carta de Histeriqueo, Red Flag o «¡Amigo, Date Cuenta!» te elija, cancelá su efecto sobre vos.",
+      "frase": "Tuve una semana re complicada (estuve mirando el techo cuatro días)."
+    },
+    {
+      "id": "no_vi",
+      "nombre": "No vi el mensaje",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "EVASION"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "reaccion": true,
+      "regla": "⚡ Reacción: cuando una carta te haga perder Migajas, evitá perder hasta 2.",
+      "frase": "Uh, me anda re mal WhatsApp, recién me entran todos los mensajes."
+    },
+    {
+      "id": "no_parece",
+      "nombre": "No es lo que parece",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "JUSTIFICACION"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "reaccion": true,
+      "regla": "⚡ Reacción: cuando un efecto te saque, cambie o meta en tu Inversión una carta de tu mano, elegís vos cuál.",
+      "frase": "Es una prima lejana de parte de mi tío, te juro que nada que ver."
+    },
+    {
+      "id": "necesito_tiempo",
+      "nombre": "Necesito tiempo",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "LIMITE"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "reaccion": false,
+      "regla": "En tu turno (1 acción): dejala boca arriba. Cancela la próxima carta rival que te apunte hasta tu próximo turno.",
+      "frase": "No sos vos, soy yo que necesito reencontrarme conmigo mismo/a."
+    },
+    {
+      "id": "no_listo",
+      "nombre": "No estoy listo/a",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "LIMITE"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "reaccion": true,
+      "regla": "⚡ Reacción: cuando otro jugador te pase cartas a tu Inversión, rechazalas (vuelven a su origen o al mazo) y robá 1 carta.",
+      "frase": "Me encantás, pero justo ahora estoy enfocado/a en mi crecimiento personal."
+    },
+    {
+      "id": "fingir_demencia",
+      "nombre": "Fingir Demencia",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "EVASION"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "reaccion": true,
+      "regla": "⚡ Reacción: cancelá cualquier efecto rival que te haga perder Migajas y robá 1 carta. En Caprichos cuenta como cualquier etiqueta de Excusa.",
+      "frase": "¿Que anoche te mandé 18 audios llorando? Jaja, me habrán hackeado."
+    },
+    {
+      "id": "darse_cuenta",
+      "sub": "usando",
+      "subtitulo": "«¡Amigo, te está usando!»",
+      "nombre": "Darse Cuenta",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "Modo A — Victoria: cumplí los requisitos de tu escala y ganás. Modo B — «¡Amigo, te está usando!»: el objetivo elige. NEGARSE: gana 1 Migaja del Banco y mete 2 cartas de su mano en su Inversión. ACEPTAR: pierde 3 Migajas al Banco y baraja hasta 2 cartas de su Inversión al mazo.",
+      "frase": "Salí de ahí, maravilla."
+    },
+    {
+      "id": "darse_cuenta",
+      "sub": "visto",
+      "subtitulo": "«¡Amigo, te clavó el visto!»",
+      "nombre": "Darse Cuenta",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "Modo A — Victoria: cumplí los requisitos de tu escala y ganás. Modo B — «¡Amigo, te clavó el visto!»: el objetivo elige. NEGARSE: mete 1 carta de su mano en su Inversión y descarta 1 al azar. ACEPTAR: pierde 2 Migajas al Banco y baraja 1 carta de su Inversión al mazo.",
+      "frase": "Dos tildes azules desde el martes. No es mala señal, es LA señal."
+    },
+    {
+      "id": "darse_cuenta",
+      "sub": "capturas",
+      "subtitulo": "«¡Amigo, mirá las capturas!»",
+      "nombre": "Darse Cuenta",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "Modo A — Victoria: cumplí los requisitos de tu escala y ganás. Modo B — «¡Amigo, mirá las capturas!»: el objetivo elige. NEGARSE: te da 1 carta de su mano (la elige él) y mete 1 carta de su mano en su Inversión. ACEPTAR: pierde 2 Migajas al Banco.",
+      "frase": "Hice zoom, subrayé en rojo y lo mandé al grupo. Mirá."
+    },
+    {
+      "id": "darse_cuenta",
+      "sub": "grupo",
+      "subtitulo": "«¡Amigo, el grupo opina!»",
+      "nombre": "Darse Cuenta",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "Modo A — Victoria: cumplí los requisitos de tu escala y ganás. Modo B — «¡Amigo, el grupo opina!»: el objetivo elige. NEGARSE: gana 2 Migajas del Banco y mete 3 cartas de su mano en su Inversión. ACEPTAR: pierde 3 Migajas al Banco y baraja toda su Inversión al mazo.",
+      "frase": "Votamos 7 a 0. Hasta tu mamá votó."
+    },
+    {
+      "id": "terapia",
+      "nombre": "Terapia",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "Acción: elegí. Vos: barajá hasta 3 cartas de tu Inversión al mazo y pagá 1 Migaja al Banco (la sesión se cobra). Otro jugador: baraja hasta 3 cartas de su Inversión al mazo y pierde 1 Migaja al Banco. En ambos casos robás 1 carta.",
+      "frase": "Mi psicólogo/a ya te conoce por nombre, apellido y signo del zodíaco."
+    },
+    {
+      "id": "charla_bar",
+      "nombre": "Charla de Bar con Amigos",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Acción: elegí. Intercambiá hasta 2 cartas de tu Inversión con las de otro jugador; o barajá 2 cartas de tu Inversión al mazo, pagá la ronda (1 Migaja al Banco) y robá 1 carta.",
+      "frase": "Escuchame una cosa: no te dejó en visto sin querer, está con otro/a."
+    },
+    {
+      "id": "contacto_cero",
+      "nombre": "Contacto Cero",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "PROTECCION"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Acción: barajá hasta 2 cartas de tu Inversión al mazo y devolvé 1 Migaja al Banco. Hasta tu próximo turno nadie puede apuntarte ni darte Migajas.",
+      "frase": "Silencié historias, archivé el chat y borré el número. Soy inimputable."
+    },
+    {
+      "id": "amor_propio",
+      "nombre": "Amor propio",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "PROTECCION"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "Acción: barajá hasta 3 cartas de tu Inversión al mazo, devolvé 2 Migajas al Banco y robá 2 cartas.",
+      "frase": "Hoy me invité a comer a mí mismo/a y la pasé bárbaro."
+    },
+    {
+      "id": "amigos_razon",
+      "nombre": "Mis amigos tenían razón",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "BUSQUEDA"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "Acción: mirá las 4 primeras cartas del mazo, quedate 1 y poné las demás en el fondo en el orden que quieras.",
+      "frase": "Odio cuando el grupo de WhatsApp acierta el pronóstico completo."
+    }
+  ]
+}

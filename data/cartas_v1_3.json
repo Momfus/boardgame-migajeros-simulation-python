@@ -1,0 +1,847 @@
+{
+  "_comentario": "Reglamento v1.3 (Migajeros_GDD_v1-2.md, revisión 1.3). Mazo fijo de 72. Cada carta: icono + etiqueta + regla corta + frase. 'efecto' = lista de operaciones declarativas (ver migajeros/efectos_declarativos.py); 'codigo' = efecto en Python (efectos_v1_2.py / efectos.py). Las 4 Darse Cuenta comparten título y se distinguen por 'sub'.",
+  "cartas": [
+    {
+      "id": "buenos_dias",
+      "nombre": "Mensaje de buenos días",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "MENSAJE"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material de Caprichos y trueques.",
+      "frase": "Buen día hermosa/o, ojalá hoy sí me contestes antes de las 9 de la noche.",
+      "icono": "☕"
+    },
+    {
+      "id": "te_extrano",
+      "nombre": "Te extraño",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "AFECTO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material de Caprichos y trueques.",
+      "frase": "Sé que nos vimos hace dos horas, pero ya siento un vacío existencial.",
+      "icono": "🥺"
+    },
+    {
+      "id": "me_acorde",
+      "nombre": "Me acordé de vos",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "AFECTO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material de Caprichos y trueques.",
+      "frase": "Vi este meme de un gatito triste y pensé automáticamente en lo nuestro.",
+      "icono": "🐱"
+    },
+    {
+      "id": "cumplido",
+      "nombre": "Cumplido genérico",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "ELOGIO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material de Caprichos y trueques.",
+      "frase": "🔥🔥🔥 (Enviado a 14 historias seguidas a ver si alguna pica).",
+      "icono": "🔥"
+    },
+    {
+      "id": "sos_diferente",
+      "nombre": "Sos diferente",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "ELOGIO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material de Caprichos y trueques.",
+      "frase": "Nunca conecté así con nadie... desde el martes pasado.",
+      "icono": "🏆"
+    },
+    {
+      "id": "regalo_minimo",
+      "nombre": "Regalo mínimo",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "REGALO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Al pagar un Capricho con ella, si te quedan menos de 3 cartas, robá 1.",
+      "frase": "Te traje un alfajor, ahora casémonos.",
+      "icono": "🍫"
+    },
+    {
+      "id": "plan",
+      "nombre": "Plan que nunca se concreta",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "PLAN"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material de Caprichos y trueques.",
+      "frase": "Hay que vernos sí o sí esta semana, después hablamos bien qué día.",
+      "icono": "📅"
+    },
+    {
+      "id": "nota_voz",
+      "nombre": "Nota de voz de 7 minutos",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "CONVERSACION"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material de Caprichos y trueques.",
+      "frase": "Perdón por el podcast, ponelo en x2 que te cuento un detallito.",
+      "icono": "🎙️"
+    },
+    {
+      "id": "foto_historias",
+      "nombre": "Foto juntos para historias",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "PUBLICO"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "Material de Caprichos y trueques.",
+      "frase": "Subí una foto de tu codo para que sepan que estoy con alguien.",
+      "icono": "📸"
+    },
+    {
+      "id": "mejores_amigos",
+      "nombre": "Subir a 'Mejores Amigos'",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "PUBLICO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "En tu Inversión cuenta como 2 Atención para la renta.",
+      "frase": "Armé una lista de Mejores Amigos donde estás vos solo/a. Mirame.",
+      "icono": "💚"
+    },
+    {
+      "id": "llegue_bien",
+      "nombre": "Llegué bien",
+      "familia": "ATENCION",
+      "etiquetas": [
+        "CUIDADO"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Material de Caprichos y trueques.",
+      "frase": "Nadie me preguntó si llegué vivo/a, pero aviso por las dudas.",
+      "icono": "🏠"
+    },
+    {
+      "id": "ghosting",
+      "nombre": "Ghosting",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "DISTANCIA"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "Ganá 1 🍞. Un rival pierde 1 🍞.",
+      "frase": "La conversación venía re bien, así que procedo a desaparecer tres semanas.",
+      "icono": "👻",
+      "efecto": [
+        {
+          "op": "ganar",
+          "n": 1
+        },
+        {
+          "op": "atacar",
+          "a": "rival",
+          "efecto": [
+            {
+              "op": "perder",
+              "n": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "love_bombing",
+      "nombre": "Love Bombing",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "INTENSIDAD"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Ganá 2 🍞 y meté 1 carta de tu mano en tu Inversión.",
+      "frase": "Ya elegí el nombre de nuestros tres hijos, ¿qué hacés el viernes?",
+      "icono": "💘",
+      "efecto": [
+        {
+          "op": "ganar",
+          "n": 2
+        },
+        {
+          "op": "invertir",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "tortilla",
+      "nombre": "Dar Vuelta la Tortilla",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "MANIPULACION"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "Mirá la mano de un rival: llevate 1 carta y dale 1 tuya.",
+      "frase": "Ah, ¿encima te enojás vos porque yo me olvidé de tu cumpleaños?",
+      "icono": "🍳",
+      "codigo": "v1_2"
+    },
+    {
+      "id": "breadcrumbing",
+      "nombre": "Breadcrumbing",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "DOSIS"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Ganá 1 🍞. Hasta 2 rivales pierden 1 🍞.",
+      "frase": "Le pongo un 'me gusta' cada veinte días para que no se olvide de mí.",
+      "icono": "🥖",
+      "efecto": [
+        {
+          "op": "ganar",
+          "n": 1
+        },
+        {
+          "op": "atacar",
+          "a": "rivales",
+          "efecto": [
+            {
+              "op": "perder",
+              "n": 1
+            }
+          ],
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "celos",
+      "nombre": "Escena de Celos",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "CONTROL"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Un rival elige: pierde 2 🍞 o cambiás 1 carta suya por 1 tuya.",
+      "frase": "¿Quién es ese tal 'Banco Provincia' que te manda tantos mails?",
+      "icono": "🔭",
+      "codigo": "v1_2"
+    },
+    {
+      "id": "capturas",
+      "nombre": "Capturas al Grupo",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "DRAMA"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Ganá 1 🍞. De dos rivales, el más rico pierde 2 🍞; ellos cambian 2 cartas al azar.",
+      "frase": "Chicos, miren lo que me acaba de poner, abro debate urgente.",
+      "icono": "📱",
+      "codigo": "v1_2"
+    },
+    {
+      "id": "volvi_ex",
+      "nombre": "Volví con mi ex",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "EX"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Recuperá 1 Histeriqueo del Archivo y ganá 1 🍞.",
+      "frase": "Borrón y cuenta nueva, esta vez seguro funciona.",
+      "icono": "🪨",
+      "efecto": [
+        {
+          "op": "recuperar",
+          "familia": "HISTERIQUEO"
+        },
+        {
+          "op": "ganar",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "rf_fantasma",
+      "nombre": "Red Flag: Actitud Fantasma",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "DISTANCIA",
+        "SENAL"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "Un rival pierde 2 🍞 y mete 1 carta de su mano al azar en su Inversión.",
+      "frase": "Desactivó la última conexión pero acaba de subir un TikTok.",
+      "icono": "🚩",
+      "efecto": [
+        {
+          "op": "atacar",
+          "a": "rival",
+          "efecto": [
+            {
+              "op": "perder",
+              "n": 2
+            },
+            {
+              "op": "invertir_azar",
+              "n": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf_doble",
+      "nombre": "Red Flag: Doble Discurso",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "MANIPULACION",
+        "SENAL"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "Barajá 2 cartas de la Inversión de un rival y sacale 1 carta al azar.",
+      "frase": "Me dijo que no busca nada con nadie, pero con vos sí, pero sin compromiso.",
+      "icono": "🚩",
+      "efecto": [
+        {
+          "op": "atacar",
+          "a": "rival",
+          "efecto": [
+            {
+              "op": "limpiar",
+              "n": 2
+            },
+            {
+              "op": "quitar_carta",
+              "n": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf_control",
+      "nombre": "Red Flag: Escena de Control",
+      "familia": "HISTERIQUEO",
+      "etiquetas": [
+        "CONTROL",
+        "SENAL"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "El líder pierde 2 🍞. Barajá 1 carta de tu Inversión o pasásela a la suya.",
+      "frase": "Mandame ubicación en tiempo real así sé que llegaste bien.",
+      "icono": "🚩",
+      "codigo": "v1_2"
+    },
+    {
+      "id": "ocupado",
+      "nombre": "Estaba ocupado/a",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "EVASION"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "reaccion": true,
+      "regla": "⚡ Cancelá un Histeriqueo, Red Flag o «¡Amigo!» que te apunte.",
+      "frase": "Tuve una semana re complicada (estuve mirando el techo cuatro días).",
+      "icono": "🏃",
+      "codigo": "v1_2"
+    },
+    {
+      "id": "no_vi",
+      "nombre": "No vi el mensaje",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "EVASION"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "reaccion": true,
+      "regla": "⚡ Perdé hasta 2 🍞 menos.",
+      "frase": "Uh, me anda re mal WhatsApp, recién me entran todos los mensajes.",
+      "icono": "📵",
+      "codigo": "v1_2"
+    },
+    {
+      "id": "no_parece",
+      "nombre": "No es lo que parece",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "JUSTIFICACION"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "reaccion": true,
+      "regla": "⚡ Si te sacan o mueven una carta de la mano, elegís vos cuál.",
+      "frase": "Es una prima lejana de parte de mi tío, te juro que nada que ver.",
+      "icono": "🙈",
+      "codigo": "v1_2"
+    },
+    {
+      "id": "necesito_tiempo",
+      "nombre": "Necesito tiempo",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "LIMITE"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "reaccion": false,
+      "regla": "Tu turno: dejala frente a vos. Cancela la próxima carta que te apunte.",
+      "frase": "No sos vos, soy yo que necesito reencontrarme conmigo mismo/a.",
+      "icono": "⏳",
+      "codigo": "v1_2"
+    },
+    {
+      "id": "no_listo",
+      "nombre": "No estoy listo/a",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "LIMITE"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "reaccion": true,
+      "regla": "⚡ Rechazá cartas que te pasen a tu Inversión y robá 1.",
+      "frase": "Me encantás, pero justo ahora estoy enfocado/a en mi crecimiento personal.",
+      "icono": "🪟",
+      "codigo": "v1_2"
+    },
+    {
+      "id": "fingir_demencia",
+      "nombre": "Fingir Demencia",
+      "familia": "EXCUSAS",
+      "etiquetas": [
+        "EVASION"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "reaccion": true,
+      "regla": "⚡ Cancelá una pérdida de 🍞 y robá 1. Vale como cualquier Excusa.",
+      "frase": "¿Que anoche te mandé 18 audios llorando? Jaja, me habrán hackeado.",
+      "icono": "🥳",
+      "codigo": "v1_2"
+    },
+    {
+      "id": "darse_cuenta",
+      "sub": "usando",
+      "subtitulo": "«¡Amigo, te está usando!»",
+      "nombre": "Darse Cuenta",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: la carta de arriba del mazo va boca abajo a tu Inversión. ACEPTAR: perdé 3 🍞 y barajá 2 de tu Inversión.",
+      "frase": "Salí de ahí, maravilla.",
+      "icono": "💡",
+      "efecto": [
+        {
+          "op": "atacar",
+          "a": "rival",
+          "efecto": [
+            {
+              "op": "dilema",
+              "negarse": [
+                {
+                  "op": "invertir_mazo",
+                  "n": 1
+                }
+              ],
+              "aceptar": [
+                {
+                  "op": "perder",
+                  "n": 3
+                },
+                {
+                  "op": "limpiar",
+                  "n": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reservar_para_salida": true
+    },
+    {
+      "id": "darse_cuenta",
+      "sub": "visto",
+      "subtitulo": "«¡Amigo, te clavó el visto!»",
+      "nombre": "Darse Cuenta",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: la carta de arriba del mazo va boca abajo a tu Inversión y descartás 1 al azar. ACEPTAR: perdé 2 🍞.",
+      "frase": "Dos tildes azules desde el martes. No es mala señal, es LA señal.",
+      "icono": "💡",
+      "efecto": [
+        {
+          "op": "atacar",
+          "a": "rival",
+          "efecto": [
+            {
+              "op": "dilema",
+              "negarse": [
+                {
+                  "op": "invertir_mazo",
+                  "n": 1
+                },
+                {
+                  "op": "descartar",
+                  "n": 1
+                }
+              ],
+              "aceptar": [
+                {
+                  "op": "perder",
+                  "n": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reservar_para_salida": true
+    },
+    {
+      "id": "darse_cuenta",
+      "sub": "capturas",
+      "subtitulo": "«¡Amigo, mirá las capturas!»",
+      "nombre": "Darse Cuenta",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: dale 1 carta de tu mano (elegís vos). ACEPTAR: perdé 2 🍞 y barajá 1 de tu Inversión.",
+      "frase": "Hice zoom, subrayé en rojo y lo mandé al grupo. Mirá.",
+      "icono": "💡",
+      "efecto": [
+        {
+          "op": "atacar",
+          "a": "rival",
+          "efecto": [
+            {
+              "op": "dilema",
+              "negarse": [
+                {
+                  "op": "dar_carta",
+                  "n": 1
+                }
+              ],
+              "aceptar": [
+                {
+                  "op": "perder",
+                  "n": 2
+                },
+                {
+                  "op": "limpiar",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reservar_para_salida": true
+    },
+    {
+      "id": "darse_cuenta",
+      "sub": "grupo",
+      "subtitulo": "«¡Amigo, el grupo opina!»",
+      "nombre": "Darse Cuenta",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: ganá 1 🍞 y las 3 de arriba del mazo van boca abajo a tu Inversión. ACEPTAR: perdé 4 🍞, barajá toda tu Inversión y robá 1.",
+      "frase": "Votamos 7 a 0. Hasta tu mamá votó.",
+      "icono": "💡",
+      "efecto": [
+        {
+          "op": "atacar",
+          "a": "rival",
+          "efecto": [
+            {
+              "op": "dilema",
+              "negarse": [
+                {
+                  "op": "ganar",
+                  "n": 1
+                },
+                {
+                  "op": "invertir_mazo",
+                  "n": 3
+                }
+              ],
+              "aceptar": [
+                {
+                  "op": "perder",
+                  "n": 4
+                },
+                {
+                  "op": "limpiar",
+                  "n": 99
+                },
+                {
+                  "op": "robar",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reservar_para_salida": true
+    },
+    {
+      "id": "terapia",
+      "nombre": "Terapia",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3,
+        3,
+        3
+      ],
+      "regla": "Barajá 3 de tu Inversión y pagá 1 🍞, o un rival baraja 3 de la suya y pierde 1 🍞. Robá 1.",
+      "frase": "Mi psicólogo/a ya te conoce por nombre, apellido y signo del zodíaco.",
+      "icono": "🛋️",
+      "efecto": [
+        {
+          "op": "elegir",
+          "opciones": [
+            [
+              {
+                "op": "limpiar",
+                "n": 3
+              },
+              {
+                "op": "pagar",
+                "n": 1
+              },
+              {
+                "op": "robar",
+                "n": 1
+              }
+            ],
+            [
+              {
+                "op": "atacar",
+                "a": "rival",
+                "efecto": [
+                  {
+                    "op": "limpiar",
+                    "n": 3
+                  },
+                  {
+                    "op": "perder",
+                    "n": 1
+                  }
+                ]
+              },
+              {
+                "op": "robar",
+                "n": 1
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "charla_bar",
+      "nombre": "Charla de Bar con Amigos",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "SALIDA"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Cambiá 2 cartas de tu Inversión con otro, o barajá 2, pagá 1 🍞 y robá 1.",
+      "frase": "Escuchame una cosa: no te dejó en visto sin querer, está con otro/a.",
+      "icono": "🍺",
+      "codigo": "v1_2"
+    },
+    {
+      "id": "contacto_cero",
+      "nombre": "Contacto Cero",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "PROTECCION"
+      ],
+      "escala": [
+        3,
+        3
+      ],
+      "regla": "Barajá 2 de tu Inversión y pagá 1 🍞. Nadie te apunta hasta tu turno.",
+      "frase": "Silencié historias, archivé el chat y borré el número. Soy inimputable.",
+      "icono": "🔒",
+      "efecto": [
+        {
+          "op": "limpiar",
+          "n": 2
+        },
+        {
+          "op": "pagar",
+          "n": 1
+        },
+        {
+          "op": "proteger"
+        }
+      ]
+    },
+    {
+      "id": "amor_propio",
+      "nombre": "Amor propio",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "PROTECCION"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "Barajá 3 de tu Inversión, pagá 2 🍞 y robá 2.",
+      "frase": "Hoy me invité a comer a mí mismo/a y la pasé bárbaro.",
+      "icono": "🤗",
+      "efecto": [
+        {
+          "op": "limpiar",
+          "n": 3
+        },
+        {
+          "op": "pagar",
+          "n": 2
+        },
+        {
+          "op": "robar",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "amigos_razon",
+      "nombre": "Mis amigos tenían razón",
+      "familia": "REALIDAD",
+      "etiquetas": [
+        "BUSQUEDA"
+      ],
+      "escala": [
+        3
+      ],
+      "regla": "Mirá 4 del mazo, quedate 1, el resto al fondo.",
+      "frase": "Odio cuando el grupo de WhatsApp acierta el pronóstico completo.",
+      "icono": "🙄",
+      "codigo": "v1_2"
+    }
+  ]
+}
