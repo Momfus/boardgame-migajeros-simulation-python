@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Salidas regenerables de cada corrida (pesadas y cambian siempre)
+salida/resultados.csv
+salida/resumen.json
+salida/reporte.html

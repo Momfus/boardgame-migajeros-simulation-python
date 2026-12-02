@@ -71,13 +71,18 @@ class BotHumano(Bot):
     def preguntar(self, tipo, texto, opciones, extra=None):
         return self.mesa.preguntar(self.j, tipo, texto, opciones, extra)
 
+    def cumplir_promesa(self, acreedor, k):
+        r = self.preguntar("promesa", f"💌 Le prometiste {k} 🍞 a {acreedor.nombre}. ¿Cumplís?",
+                           [{"id": "si", "texto": f"Cumplo: le doy {k} 🍞"}, {"id": "no", "texto": "«Después hablamos» (no cumplo)"}])
+        return r == "si"
+
     # --- turno
     def negociar(self):
         P, j = self.p, self.j
         for _ in range(3):
             otros = [{"idx": q.idx, "nombre": q.nombre, "migajas": q.migajas,
                       "cartas": [self.mesa.carta(c) for c in q.mano]} for q in P.jugadores if q is not j and q.mano]
-            puede_trueque = bool(P.archivo) and len(j.mano) >= 2
+            puede_trueque = P.r.get("trueque_descarte", True) and bool(P.archivo) and len(j.mano) >= 2
             r = self.preguntar("trato", "Paso 2 · ¿Querés proponer un trato?", [], {
                 "otros": otros, "mis_cartas": [self.mesa.carta(c) for c in j.mano], "mis_migajas": j.migajas,
                 "trueque": self.mesa.carta(P.archivo[-1]) if puede_trueque else None})
@@ -118,6 +123,14 @@ class BotHumano(Bot):
             vistos.add((carta.id, carta.sub))
             d = P.defs.get((carta.id, carta.sub), {})
             if "efecto" in d:  # declarativa: el objetivo se elige al resolver
+                if carta.id == "darse_cuenta" and P.r.get("amigo_sin_accion") and not P.amigo_libre_usado:
+                    def libre(c=carta):  # v1.7: un «¡Amigo!» por turno no gasta acción
+                        P.amigo_libre_usado = True
+                        P.stats["amigo_libre"] += 1
+                        P.jugar_carta(j, c, {})
+                        return "amigo_libre"
+                    agregar(f"Jugar {self.mesa.titulo(carta)} (no gasta acción)", libre, d.get("regla", ""), "Cartas")
+                    continue
                 agregar(f"Jugar {self.mesa.titulo(carta)}", lambda c=carta: P.jugar_carta(j, c, {}), d.get("regla", ""), "Cartas")
                 continue
             res = P.efectos[carta.id][0](P, j, self, carta)
@@ -136,7 +149,7 @@ class BotHumano(Bot):
         if j.migajas >= P.costo_mercado:
             for c in P.mercado:
                 agregar(f"Comprar {self.mesa.titulo(c)} (−{P.costo_mercado} 🍞)", lambda c=c: self.comprar(c), grupo="Mercado")
-        if j.migajas >= P.r["costo_releer_chat"]:
+        if P.r.get("releer_chat", True) and j.migajas >= P.r["costo_releer_chat"]:
             vistos = set()
             for c in reversed(P.archivo):
                 if (c.id, c.sub) not in vistos:
@@ -150,6 +163,8 @@ class BotHumano(Bot):
         hecho = fns[i]()
         if hecho is False:
             return False
+        if hecho == "amigo_libre":
+            return hecho
         self.mesa.acciones_usadas += 1
         return hecho or True
 
@@ -214,7 +229,6 @@ class PartidaMesa(Partida):
     def turno(self, j):
         self.mesa.turno_de = j
         self.mesa.acciones_usadas = 0
-        self.log(f"— Turno de {j.nombre} —")
         super().turno(j)
         if not self.bots[j.idx].humano and self.mesa.pausa_ia and self.ganador is None:
             self.mesa.preguntar(None, "continuar", f"{j.nombre} terminó su turno.",
@@ -223,7 +237,7 @@ class PartidaMesa(Partida):
 
 # ------------------------------------------------------------------ la mesa
 class Mesa:
-    def __init__(self, variante="v1_3_oficial", jugadores=None, conquista=None, semilla=None, pausa_ia=True, sortear=False):
+    def __init__(self, variante="v1_6_oficial", jugadores=None, conquista=None, semilla=None, pausa_ia=True, sortear=False):
         sim, variantes = cargar_config()
         if variante not in variantes:
             raise ValueError(f"Variante desconocida: {variante}")
@@ -243,7 +257,7 @@ class Mesa:
         params = dict(sim["perfiles"])
         params["humano"] = dict(sim["perfiles"].get("adaptativo", {}), modo="adaptativo")
         perfiles = [("humano" if x.get("tipo") == "humano" else (x.get("perfil") or "adaptativo")) for x in jugadores]
-        cartas = cargar_cartas(reglas.get("version_cartas", "v1_1"))
+        cartas = cargar_cartas()
 
         self.variante = variante
         self.pausa_ia = pausa_ia
@@ -325,17 +339,21 @@ class Mesa:
         pedida = next((c for c in q.mano if str(c.uid) == str(r.get("pide"))), None)
         dada = next((c for c in j.mano if str(c.uid) == str(r.get("da"))), None)
         k = max(0, min(int(r.get("migajas") or 0), j.migajas))
-        if not pedida or (not dada and not k):
-            P.log(f"🤝 {j.nombre}: la propuesta está incompleta (pedí una carta y ofrecé una carta o Migajas)")
+        # v1.5: promesa de Migajas para después (nada obliga a cumplirla)
+        prom = max(0, min(int(r.get("promesa") or 0), 5)) if P.r.get("promesas", True) else 0
+        if not pedida or (not dada and not k and not prom):
+            P.log(f"🤝 {j.nombre}: la propuesta está incompleta (pedí una carta y ofrecé una carta, Migajas o una promesa)")
             return False
-        oferta = (dada.nombre if dada else "") + (" + " if dada and k else "") + (f"{k} 🍞" if k else "")
+        partes = [x for x in ((dada.nombre if dada else ""), (f"{k} 🍞" if k else ""), (f"la promesa de {prom} 🍞 🤞" if prom else "")) if x]
+        oferta = " + ".join(partes)
         bq = P.bots[q.idx]
         if bq.humano:
             acepta = self.preguntar(q, "aceptar_trato", f"🤝 {j.nombre} te ofrece {oferta} por tu {pedida.nombre}. ¿Aceptás?",
                                     [{"id": "si", "texto": "Acepto"}, {"id": "no", "texto": "No, gracias"}]) == "si"
         else:
-            bono = P.r.get("bono_trato_socio", 0) if P.banco else 0
-            recibe = (bq.valor(dada, q.mano) if dada else 0) + k * max(bq.vm(), 0.3) + bono * max(bq.vm(), 0) + 0.3
+            bono = P.bono_para(q)
+            recibe = ((bq.valor(dada, q.mano) if dada else 0) + k * max(bq.vm(), 0.3) + bono * max(bq.vm(), 0) + 0.3
+                      + prom * P.confianza(j) * bq.prm.get("credulidad", 1.0) * max(bq.vm(), 0.3))
             acepta = recibe >= bq.valor(pedida, q.mano) and not (
                 j.migajas >= P.r["meta_migajas"] - 8 and bq.amenaza(j) >= max(bq.amenaza(x) for x in P.jugadores if x is not q))
         if not acepta:
@@ -348,13 +366,14 @@ class Mesa:
             q.mano.append(dada)
         if k:
             P.transferir(j, q, k)
+        if prom:
+            P.promesas.append((j, q, prom))
+            P.stats["promesas"] += 1
         P.stats["tratos"] += 1
         P.log(f"🤝 Trato: {j.nombre} recibe {pedida.nombre} de {q.nombre} a cambio de {oferta}")
-        bono_s = P.r.get("bono_trato_socio", 0) if P.banco else 0
-        bono_a = P.r.get("bono_trato_activo", 0) if P.banco else 0
-        if bono_s or bono_a:
-            P.del_banco(q, bono_s)
-            P.del_banco(j, bono_a)
+        bono_s = P.bono_para(q)
+        if bono_s:  # Bono de Trato: el socio cobra del Banco
+            P.stats["bono_trato"] += P.del_banco(q, bono_s)
         if P.mania == "peaje_validacion" and any(e in ("PUBLICO", "ELOGIO") for c in (pedida, dada) if c for e in c.etiquetas):
             P.del_banco(j, 1)
             P.del_banco(q, 1)
@@ -388,7 +407,8 @@ class Mesa:
                 "icono": d.get("icono", ""), "etiquetas": list(c.etiquetas), "regla": d.get("regla", ""),
                 "frase": d.get("frase", ""), "red_flag": c.es_red_flag}
 
-    def estado(self, ver_todo=False):
+    def estado(self, ver_todo=False, ver_turno=False):
+        """ver_turno: el jugador humano del turno pidió ver sus cartas (en cualquier momento del turno)."""
         with self.lock:
             P = self.P
             pend = self.pendiente
@@ -396,10 +416,12 @@ class Mesa:
             humanos = {j.idx for j in P.jugadores if P.bots[j.idx].humano}
             if mira is None and self.turno_de is not None and self.turno_de.idx in humanos:
                 mira = self.turno_de.idx
+            turno_idx = self.turno_de.idx if self.turno_de is not None and self.turno_de.idx in humanos else None
             jugadores = []
             lider = max(j.migajas for j in P.jugadores)
             for j in P.jugadores:
-                visible = ver_todo or j.idx == mira or (len(humanos) == 1 and j.idx in humanos)
+                visible = (ver_todo or j.idx == mira or (len(humanos) == 1 and j.idx in humanos)
+                           or (ver_turno and j.idx == turno_idx))
                 m = j.montones()
                 jugadores.append({
                     "idx": j.idx, "nombre": j.nombre, "humano": j.idx in humanos, "perfil": j.perfil,

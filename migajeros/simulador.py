@@ -27,9 +27,14 @@ def una_partida(reglas, sim, n, semilla, narrar=False, conquista_id=None):
         reglas = dict(reglas, conquista=conquista_id)
     conq = elegir_conquista(rng, conquistas, reglas)
     perfiles = sortear_perfiles(rng, sim["poblacion"], n)
-    p = Partida(reglas, cargar_cartas(reglas.get("version_cartas", "v1_1")), conq, perfiles, sim["perfiles"], rng,
+    p = Partida(reglas, cargar_cartas(), conq, perfiles, sim["perfiles"], rng,
                 narrar=narrar)
-    return p.jugar(), p.lineas
+    res = p.jugar()
+    if narrar:  # turno a turno, para el tablero (Partida narrada)
+        res["turnos_narrados"] = p.turnos_narrados
+        res["conquista_nombre"] = conq["nombre"]
+        res["meta"] = p.r["meta_migajas"]
+    return res, p.lineas
 
 
 def _lote(args):

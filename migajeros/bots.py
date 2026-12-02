@@ -81,23 +81,6 @@ class Bot:
     def quiere_reaccionar(self, severidad, carta_id=None):
         return severidad >= 2 and self.p.rng.random() < self.prm.get("prob_reaccion", 0.7)
 
-    def elegir_reaccion_amigo(self, actor):
-        """Reacción a «¡Amigo, Date Cuenta!»: 1 Se enoja, 2 Te ignora, 3 Te hace caso."""
-        j, P = self.j, self.p
-        vm = self.vm()
-        prom = sum(self.valor(c, j.mano) for c in j.mano) / len(j.mano) if j.mano else 0
-        c1 = min(3, j.migajas) * vm + prom
-        peores = sorted((self.valor(c, j.mano) for c in j.mano))[:2]
-        c2 = sum(peores) + (4.0 * len(peores) if self.en_salida() else 0)
-        if len(j.inversion) + len(peores) > P.limite_inv:
-            c2 += 1.0 * len(j.inversion)
-        k = min(P.r["te_hace_caso_cartas"], len(j.inversion))
-        m = j.montones()
-        rentas = sum(1 for f in FAMILIAS_RENTA if m[f] >= P.umbral)
-        c3 = min(2, j.migajas) * vm + (-2.0 * k if self.en_salida() else 1.5 * rentas + 0.2 * k)
-        costos = {1: c1, 2: c2, 3: c3}
-        return min(costos, key=costos.get)
-
     # ------------------------------------------------------------ acciones del turno
     def candidatos(self):
         from .efectos import ATAQUES
@@ -133,8 +116,8 @@ class Bot:
             c = max(P.mercado, key=lambda x: self.valor(x, j.mano))
             s = self.valor(c, j.mano) - costo * self.vm() - 0.3
             cands.append((s, lambda c=c: self.comprar(c)))
-        # Releer el Chat
-        if P.archivo and j.migajas >= P.r["costo_releer_chat"]:
+        # Releer el Chat (no existe en «Amor Fugaz»)
+        if P.r.get("releer_chat", True) and P.archivo and j.migajas >= P.r["costo_releer_chat"]:
             c = max(P.archivo, key=lambda x: self.valor(x, j.mano))
             s = self.valor(c, j.mano) - P.r["costo_releer_chat"] * self.vm() - 0.3
             cands.append((s, lambda c=c: self.releer(c)))
@@ -168,7 +151,31 @@ class Bot:
             s -= 2.5 * len(nuevos)
         return s
 
+    def amigo_libre(self):
+        """v1.7: si conviene, juega un «¡Amigo, Date Cuenta!» sin gastar acción (uno por turno)."""
+        P, j = self.p, self.j
+        if not P.r.get("amigo_sin_accion") or getattr(P, "amigo_libre_usado", True):
+            return None
+        for carta in [c for c in j.mano if c.id == "darse_cuenta"]:
+            res = P.efectos[carta.id][0](P, j, self, carta)
+            if not res:
+                continue
+            gan, params = res
+            if params.get("ganar"):
+                continue
+            s = gan * self.prm.get("peso_ataque", 1.0) - 0.5 * self.valor(carta, j.mano)
+            if s > 0:
+                P.amigo_libre_usado = True
+                P.stats["amigo_libre"] += 1
+                P.jugar_carta(j, carta, params)
+                return "amigo_libre"
+        return None
+
     def accion(self):
+        if self.modo != "azar":
+            libre = self.amigo_libre()
+            if libre:
+                return libre
         cands = self.candidatos()
         if not cands:
             return False
@@ -197,41 +204,61 @@ class Bot:
     def releer(self, c):
         P, j = self.p, self.j
         P.al_banco(j, P.r["costo_releer_chat"])
+        P.stats["releer"] += 1
         P.archivo.remove(c)
         j.mano.append(c)
         P.log(f"{j.nombre} relee el Chat y recupera {c.nombre}")
 
     def renovar(self, c):
+        self.p.stats["renovar"] += 1
         self.p.descartar(self.j, c)
         self.p.robar(self.j)
 
     # ------------------------------------------------------------ negociación
+    def _familia_buscada(self):
+        """Variante «¿Quién me da bola?»: la familia que el activo pide en voz alta (la que más le suma)."""
+        mejor, fam = None, None
+        for f in ("ATENCION", "HISTERIQUEO", "EXCUSAS", "REALIDAD"):
+            muestras = [c for q in self.p.jugadores if q is not self.j for c in q.mano if c.familia == f]
+            if muestras:
+                v = max(self.valor(c, self.j.mano) for c in muestras)
+                if mejor is None or v > mejor:
+                    mejor, fam = v, f
+        return fam
+
     def negociar(self):
         P, j = self.p, self.j
         mejor = None  # (ganancia, otro, carta_pedida, oferta_carta, oferta_migajas)
-        bono_a = P.r.get("bono_trato_activo", 0) if P.banco else 0
-        bono_s = P.r.get("bono_trato_socio", 0) if P.banco else 0
-        bono_c = P.r.get("bono_trato_cartas_socio", 0) if P.mazo or P.archivo else 0
+        una_oferta = P.r.get("negociacion_quien_me_da_bola")  # variante: cada uno ofrece una sola vez
+        buscada = self._familia_buscada() if una_oferta else None
         for q in P.jugadores:
             if q is j or not q.mano:
                 continue
             bq = P.bots[q.idx]
-            bono_q = bono_s if (q.migajas < j.migajas or not P.r.get("bono_trato_solo_si_menos")) else 0
+            bono_q = P.bono_para(q)
             if bono_q and q.migajas + bono_q >= P.r["meta_migajas"]:
                 continue  # el bono coronaría al socio: el activo no le ofrece trato
-            extra_q = bono_q * max(bq.vm(), 0.0) + 1.2 * bono_c  # el bono endulza el trato para el socio
-            extra_j = bono_a * max(self.vm(), 0.0)
+            extra_q = bono_q * max(bq.vm(), 0.0)  # el Bono de Trato endulza el trato para el socio
+            extra_j = 0.0
             # q no ayuda a quien está por ganar
             if j.migajas >= P.r["meta_migajas"] - 8 and bq.amenaza(j) >= max(bq.amenaza(x) for x in P.jugadores if x is not q):
                 continue
             from .efectos import sospechoso_salida
             desconfia = sospechoso_salida(P, j) and P.rng.random() < bq.prm.get("desconfianza", 0.7)
-            for pedida in q.mano:
+            candidatas = q.mano
+            if una_oferta:
+                # «¿Quién me da bola?»: el activo pidió una familia; cada uno ofrece UNA carta de esa familia
+                # (la que menos le duele) y pide a cambio la carta del activo que más le sirve.
+                candidatas = sorted([c for c in q.mano if c.familia == buscada], key=lambda c: bq.valor(c, q.mano))[:1]
+            for pedida in candidatas:
                 if desconfia and (pedida.es_red_flag or pedida.id == "darse_cuenta"):
                     continue  # no le paso Red Flags a quien parece estar por irse
                 gano = self.valor(pedida, j.mano)
                 pierde_q = bq.valor(pedida, q.mano)
-                for ofrecida in j.mano:
+                ofertas = j.mano
+                if una_oferta and j.mano:
+                    ofertas = [max(j.mano, key=lambda c: bq.valor(c, q.mano))]
+                for ofrecida in ofertas:
                     doy = self.valor(ofrecida, j.mano)
                     recibe_q = bq.valor(ofrecida, q.mano)
                     if recibe_q + 0.3 + extra_q >= pierde_q and gano - doy + extra_j > 0.6:
@@ -244,10 +271,20 @@ class Bot:
                     g = gano - k * max(self.vm(), 0.2) + extra_j
                     if g > 0.6 and (not mejor or g > mejor[0]):
                         mejor = (g, q, pedida, None, k, bono_q)
+                # v1.5: promesa de Migajas para después (el socio la valora según cuánto le cree)
+                if P.r.get("promesas", True):
+                    conf = P.confianza(j) * bq.prm.get("credulidad", 1.0)
+                    kp = max(1, -(-(pierde_q - extra_q - 0.3) // max(conf * vm_q, 0.05)))
+                    kp = int(min(kp, 3))
+                    if conf * kp * vm_q + 0.3 + extra_q >= pierde_q:
+                        costo = self.prm.get("honestidad", 0.5) * kp * max(self.vm(), 0.2)
+                        g = gano - costo + extra_j - 0.1
+                        if g > 0.6 and (not mejor or g > mejor[0]):
+                            mejor = (g, q, pedida, None, -kp, bono_q)  # k negativo = promesa
         if mejor:
             _, q, pedida, ofrecida, k, bono_q = mejor
             if P.bots[q.idx].humano:  # mesa interactiva: el humano decide si acepta
-                oferta = (ofrecida.nombre if ofrecida else "") + (f"{k} 🍞" if k else "")
+                oferta = (ofrecida.nombre if ofrecida else "") + (f"{k} 🍞" if k > 0 else (f"la promesa de {-k} 🍞" if k < 0 else ""))
                 r = P.bots[q.idx].preguntar("aceptar_trato", f"🤝 {j.nombre} te ofrece {oferta} por tu {pedida.nombre}. ¿Aceptás?",
                                             [{"id": "si", "texto": "Acepto"}, {"id": "no", "texto": "No, gracias"}])
                 if r != "si":
@@ -260,15 +297,16 @@ class Bot:
                 j.mano.remove(ofrecida)
                 q.mano.append(ofrecida)
                 cambiadas = 2
-            if k:
+            if k > 0:
                 P.transferir(j, q, k)
+            elif k < 0:  # promesa: se paga (o no) al empezar el próximo turno de quien promete
+                P.promesas.append((j, q, -k))
+                P.stats["promesas"] += 1
             P.stats["tratos"] += 1
             P.log(f"🤝 Trato: {j.nombre} recibe {pedida.nombre} de {q.nombre} a cambio de "
-                  f"{ofrecida.nombre if ofrecida else str(k) + ' Migaja(s)'}")
-            if bono_c:  # v1.2: Bono de Trato en cartas (el socio roba del mazo)
-                P.robar(q, bono_c)
-            if bono_q or bono_a:  # v1.2: Bono de Trato del Banco
-                P.stats["bono_trato"] += P.del_banco(q, bono_q) + P.del_banco(j, bono_a)
+                  f"{ofrecida.nombre if ofrecida else (str(k) + ' Migaja(s)' if k > 0 else 'la promesa de ' + str(-k) + ' Migaja(s) 🤞')}")
+            if bono_q:  # Bono de Trato: el socio cobra del Banco
+                P.stats["bono_trato"] += P.del_banco(q, bono_q)
             if P.mania == "peaje_validacion" and any(
                     e in ("PUBLICO", "ELOGIO") for c in (pedida, ofrecida) if c for e in c.etiquetas):
                 P.del_banco(j, 1)
@@ -276,8 +314,8 @@ class Bot:
             if P.mania == "cotizacion_alta" and cambiadas >= 2:
                 P.robar(j)
             return
-        # Trueque de Descarte: 2 cartas al Archivo por la carta superior del Archivo
-        if P.archivo and len(j.mano) >= 2:
+        # Trueque de Descarte: 2 cartas al Archivo por la carta superior del Archivo (no existe en «Amor Fugaz»)
+        if P.r.get("trueque_descarte", True) and P.archivo and len(j.mano) >= 2:
             top = P.archivo[-1]
             peores = sorted(j.mano, key=lambda c: self.valor(c, j.mano))[:2]
             if self.valor(top, j.mano) > sum(self.valor(c, j.mano) for c in peores):
@@ -287,6 +325,13 @@ class Bot:
                 j.mano.append(top)
                 P.stats["trueques_descarte"] += 1
 
+    def cumplir_promesa(self, acreedor, k):
+        """v1.5: ¿cumple la promesa? Depende de la honestidad del perfil; nadie le paga al que está por coronarse."""
+        P, j = self.p, self.j
+        if acreedor.migajas + k >= P.r["meta_migajas"] or j.migajas < k:
+            return False
+        return P.rng.random() < self.prm.get("honestidad", 0.5)
+
     # ------------------------------------------------------------ cierre
     def cerrar_turno(self):
         P, j = self.p, self.j
@@ -294,5 +339,6 @@ class Bot:
             guardar = max(j.mano, key=lambda c: (c.es_red_flag or c.id == "darse_cuenta", self.valor(c, j.mano)))
             j.mano.remove(guardar)
             j.borrador = guardar
+            P.stats["borrador_guardadas"] += 1
         while len(j.mano) > P.r["mano_max"]:
             P.descartar(j, self.peor_carta())

@@ -1,4 +1,4 @@
-"""Motor de partida de Migajeros (GDD v1.1 y reglamento v1.2).
+"""Motor de partida de Migajeros (reglamento v1.7: reglas/Migajeros_GDD.md, revisión 1.7).
 
 Turno (GDD 4.2): 1) renta y robo, 2) negociación bilateral, 3) dos acciones, 4) cierre con límite de mano.
 Las decisiones de reglas ambiguas siguen los defaults de revisiones-migajeros.md y config/variantes.json.
@@ -29,18 +29,26 @@ def _expandir(pide):
 class Partida:
     def __init__(self, reglas, cartas_def, conquista, perfiles, params_perfiles, rng, narrar=False):
         self.n = len(perfiles)
-        # v1.2: los parámetros {"3":..,"4":..,"5":..,"6":..} se resuelven para esta escala
+        # los parámetros {"3":..,"4":..,"5":..,"6":..} se resuelven para esta escala (el mazo no cambia)
         self.r = resolver_por_jugadores(reglas, self.n)
-        self.version = self.r.get("version_cartas", "v1_1")
         self.defs = {(c["id"], c.get("sub", "")): c for c in cartas_def}
         self.efectos = self._armar_efectos()
         self.verificar = self.r.get("_verificar", False)
         self.conq = conquista
-        self.mania = conquista["mania"]
+        # v1.5 «Amor Fugaz»: se juega sin Manía
+        self.mania = conquista["mania"] if self.r.get("manias", True) else "ninguna"
+        # v1.4: la Conquista trae impreso un modificador de meta (en 6J, la mitad)
+        # v1.7: la Conquista trae impresa la meta final por escala (reemplaza tabla + modificador)
+        if self.r.get("meta_en_conquista") and conquista.get("meta_por_escala"):
+            self.r["meta_migajas"] = conquista["meta_por_escala"][str(self.n)]
+        elif self.r.get("modificador_meta_conquista", True):
+            mod = conquista.get("modificador_meta", 0)
+            mod = mod.get(str(self.n), 0) if isinstance(mod, dict) else mod
+            self.r["meta_migajas"] += mod
         self.rng = rng
         self.narrar = narrar
         self.lineas = []
-        self.mazo = armar_mazo(cartas_def, self.n, reglas.get("escalado"))
+        self.mazo = armar_mazo(cartas_def)
         self.total_cartas = len(self.mazo)
         self.archivo, self.mercado = [], []
         self.banco = self.r["banco_total"]
@@ -53,33 +61,33 @@ class Partida:
         self.capricho_usado = 0
         self.carta_en_juego = None
         self._cache_pago = {}
+        self.turnos_narrados, self._turno_actual, self._inicio_turno = [], None, 0
+        # v1.5: promesas de los tratos (deudor, acreedor, Migajas). Nada obliga a cumplirlas.
+        self.promesas = []
+        self.reputacion = {}  # idx -> [cumplidas, rotas]
         # Manías que cambian parámetros globales
         self.limite_inv = 3 if self.mania == "fobia_compromiso" else self.r["inversion_limite"]
         self.umbral = 2 if self.mania == "montana_rusa" else self.r["renta_umbral"]
         self.costo_mercado = 3 if self.mania == "cotizacion_alta" else self.r["costo_mercado"]
 
     def _armar_efectos(self):
-        """v1_1: efectos.py · v1_2: + efectos_v1_2.py · v1_3 en adelante: los que declara el JSON ("efecto")
-        y, para cartas con "codigo", el efecto en Python de esa versión ("v1_1" o "v1_2")."""
-        if self.version == "v1_1":
-            return EFECTOS
-        efectos = {**EFECTOS, **EFECTOS_V12}
-        if self.version == "v1_2":
-            return efectos
+        """Cartas con "efecto": lo que declara el JSON (efectos_declarativos.py). Cartas con "codigo":
+        el efecto escrito en Python (efectos_v1_2.py y, para las que no cambiaron, efectos.py)."""
+        efectos = {}
         self._ataques = set()
         for (cid, _), d in self.defs.items():
             if "efecto" in d:
                 efectos[cid] = par_declarativo(self)
                 if es_ataque(d["efecto"]):
                     self._ataques.add(cid)
-            elif d.get("codigo") == "v1_1" and cid in EFECTOS:
+            elif cid in EFECTOS_V12:
+                efectos[cid] = EFECTOS_V12[cid]
+            elif cid in EFECTOS:
                 efectos[cid] = EFECTOS[cid]
         return efectos
 
     def es_ataque(self, carta):
         from .efectos import ATAQUES
-        if self.version in ("v1_1", "v1_2"):
-            return carta.id in ATAQUES
         d = self.defs.get((carta.id, carta.sub), {})
         return carta.id in self._ataques or d.get("ataque", carta.id in ATAQUES and "efecto" not in d)
 
@@ -99,7 +107,7 @@ class Partida:
         n = max(0, min(n, self.banco))
         self.banco -= n
         j.migajas += n
-        if pedido > n and self.ronda > 0 and self.r.get("banco_sin_fondos") == "lider_paga":
+        if pedido > n and self.ronda > 0:
             # v1.3: la Conquista le saca atención al favorito: el faltante lo paga quien tenga más Migajas
             otros = [q for q in self.jugadores if q is not j and q.migajas > 0]
             if otros:
@@ -110,20 +118,7 @@ class Partida:
                 self.log(f"   🏦 Banco sin fondos: {lider.nombre} le paga {extra} a {j.nombre}")
         if chequear:
             self.chequear(j)
-        if n and self.banco == 0 and self.ronda > 0:
-            self.banco_vacio()
         return n
-
-    def banco_vacio(self):
-        """v1.2 (banco_vacio_corona): si el Banco se queda sin Migajas, la Conquista se aburre y se corona
-        quien tenga más Migajas; en empate, el que está más tarde en el orden de turno."""
-        if not self.r.get("banco_vacio_corona") or self.ganador is not None:
-            return
-        g = max(self.jugadores, key=lambda q: (q.migajas, q.idx))
-        self.ganador, self.tipo = g, "rey"
-        self.stats["rey_banco_vacio"] += 1
-        self.log(f"🏦 El Banco se vació: {g.nombre} se corona con {g.migajas} Migajas")
-        raise FinPartida
 
     def al_banco(self, j, n):
         n = max(0, min(n, j.migajas))
@@ -167,12 +162,20 @@ class Partida:
     def lider(self):
         return max(j.migajas for j in self.jugadores)
 
+    def bono_para(self, q):
+        """Bono de Trato que cobra el socio q (v1.4: sin Banco no hay Bono; variante: el líder no cobra)."""
+        if not self.banco:
+            return 0
+        if self.r.get("bono_trato_sin_lider") and q.migajas >= max(x.migajas for x in self.jugadores if x is not q):
+            return 0
+        return self.r.get("bono_trato_socio", 0)
+
     def derecha(self, j):
         return self.jugadores[(j.idx - 1) % self.n]
 
     # ------------------------------------------------------------------ preparación
     def migajas_de_salida(self, idx):
-        """Migajas iniciales del asiento idx (0 = primer jugador). v1.2: base + migajas_por_asiento × posición."""
+        """Migajas iniciales del asiento idx (0 = primer jugador). base + migajas_por_asiento × posición."""
         base = self.r["migajas_iniciales"]
         if isinstance(base, list):  # tabla explícita de Migajas iniciales por asiento (la edita el tablero)
             return base[idx] if idx < len(base) else base[-1]
@@ -199,13 +202,22 @@ class Partida:
     def preparar(self):
         self.rng.shuffle(self.mazo)
         for j in self.jugadores:
-            for fam in FAMILIAS_RENTA:
-                c = next(c for c in self.mazo if c.familia == fam and not c.es_red_flag)
-                self.mazo.remove(c)
-                j.mano.append(c)
+            if self.r.get("kit_al_azar"):  # v1.6: se reparten 3 cartas cualesquiera (prepara más rápido)
+                for _ in range(3):
+                    self.robar(j)
+            else:
+                marcadas = self.r.get("kit_marcadas")  # v1.7: el kit sale de las cartas con marca ✦
+                for fam in FAMILIAS_RENTA:
+                    c = next((c for c in self.mazo if c.familia == fam and not c.es_red_flag
+                              and (not marcadas or c.id in marcadas)), None) \
+                        or next(c for c in self.mazo if c.familia == fam and not c.es_red_flag)
+                    self.mazo.remove(c)
+                    j.mano.append(c)
             self.del_banco(j, self.migajas_de_salida(j.idx), chequear=False)
+            if self.r.get("robo_al_cierre"):  # v1.6: como se roba al cerrar, cada uno arranca con 1 carta más
+                self.robar(j)
         self.mercado = [c for c in (self.robar_mazo() for _ in range(self.r["mercado_cartas"])) if c]
-        self.log(f"Conquista: {self.conq['nombre']} · mazo {len(self.mazo) + 3 * self.n} cartas · "
+        self.log(f"Conquista: {self.conq['nombre']} · mazo {self.total_cartas} cartas · "
                  f"jugadores: {', '.join(j.nombre for j in self.jugadores)}")
 
     # ------------------------------------------------------------------ partida
@@ -216,12 +228,15 @@ class Partida:
                 self.ronda += 1
                 for j in self.jugadores:
                     self.turno(j)
+                    self.cerrar_narracion_turno(j)
                     self.stats["turnos"] += 1
                     if self.verificar:
                         self.invariantes()
             self.tipo = "trabada"
             self.log("⏱️ Se alcanzó el límite de rondas: partida trabada.")
         except FinPartida:
+            if self._turno_actual is not None:
+                self.cerrar_narracion_turno(self._turno_actual)
             self.stats["turnos"] += 1
             if self.verificar:
                 if self.carta_en_juego and self.carta_en_juego not in self.archivo and not any(
@@ -243,14 +258,56 @@ class Partida:
             "perfiles": "|".join(j.perfil for j in self.jugadores),
         }
         for k in ("caprichos", "crisis", "rf_accion", "dc_intervencion", "reacciones", "tratos",
-                  "trueques_descarte", "compras_mercado", "rebarajes", "renta", "dc_negarse", "dc_aceptar",
-                  "bono_trato", "rey_banco_vacio", "pago_lider", "impuesto_lider", "migajas_capricho"):
+                  "trueques_descarte", "compras_mercado", "releer", "renovar", "borrador_guardadas", "amigo_libre", "rebarajes", "renta", "dc_negarse", "dc_aceptar",
+                  "bono_trato", "pago_lider", "migajas_capricho", "promesas", "promesas_cumplidas", "promesas_rotas"):
             res[k] = self.stats[k]
         return res
 
+    def confianza(self, q):
+        """Qué tanto le creen a q sus promesas (empieza en 0,6 y se mueve con lo que cumple o rompe)."""
+        c, r = self.reputacion.get(q.idx, [0, 0])
+        return (0.6 * 2 + c) / (2 + c + r)
+
+    def resolver_promesas(self, j):
+        pendientes = [p for p in self.promesas if p[0] is j]
+        for p in pendientes:
+            self.promesas.remove(p)
+            _, acreedor, k = p
+            cumple = self.bots[j.idx].cumplir_promesa(acreedor, k)
+            rep = self.reputacion.setdefault(j.idx, [0, 0])
+            if cumple and j.migajas > 0:
+                pago = self.transferir(j, acreedor, min(k, j.migajas))
+                rep[0] += 1
+                self.stats["promesas_cumplidas"] += 1
+                self.log(f"   💌 {j.nombre} cumple su promesa: le da {pago} 🍞 a {acreedor.nombre}")
+            else:
+                rep[1] += 1
+                self.stats["promesas_rotas"] += 1
+                self.log(f"   💔 {j.nombre} no cumple su promesa de {k} 🍞 a {acreedor.nombre} («después hablamos»)")
+
+    def cerrar_narracion_turno(self, j):
+        """Con narración: guarda el turno como bloque (sus líneas y cómo quedó la mesa) para verlo turno a turno."""
+        if not self.narrar or self._turno_actual is None:
+            return
+        self.turnos_narrados.append({
+            "ronda": self.ronda,
+            "jugador": j.idx + 1,
+            "nombre": j.nombre,
+            "lineas": [l.split("] ", 1)[1] if l.startswith("[R") else l for l in self.lineas[self._inicio_turno:]],
+            "mesa": [{"jugador": q.idx + 1, "nombre": q.nombre, "migajas": q.migajas, "inversion": len(q.inversion),
+                      "boca_abajo": len(q.boca_abajo), "mano": len(q.mano), "red_flags": q.red_flags()} for q in self.jugadores],
+            "banco": self.banco,
+            "meta": self.r["meta_migajas"],
+        })
+        self._turno_actual = None
+
     def turno(self, j):
         bot = self.bots[j.idx]
+        if self.narrar:
+            self._turno_actual, self._inicio_turno = j, len(self.lineas)
+            self.log(f"▶ Turno de {j.nombre} · {j.migajas} 🍞")
         self.capricho_usado = 0
+        self.amigo_libre_usado = False  # v1.7: un «¡Amigo!» por turno sin gastar acción
         j.contacto_cero = False
         if j.necesito_tiempo:  # expira sin usarse
             self.archivo.append(j.necesito_tiempo)
@@ -259,18 +316,17 @@ class Partida:
             j.mano.append(j.borrador)
             j.borrador = None
         j.boca_abajo &= {c.uid for c in j.inversion}
-        imp = self.r.get("impuesto_lider", 0)
-        if imp and j.migajas > max(q.migajas for q in self.jugadores if q is not j):
-            # v1.3: "la Conquista se aburre del favorito": el líder único devuelve Migajas al Banco
-            self.stats["impuesto_lider"] += self.al_banco(j, imp)
+        # v1.5: si prometiste Migajas en un trato, ahora decidís si cumplís
+        self.resolver_promesas(j)
         # Paso 1: renta y robo
         m = j.montones()
         llenos = [k for k in FAMILIAS_RENTA if m[k] >= self.umbral]
         if llenos:
-            cobro = len(llenos) if self.r["renta_por_monton"] else 1
+            cobro = 1  # +1 en total, aunque haya más de un montón lleno
             self.stats["renta"] += self.del_banco(j, cobro)
             self.log(f"{j.nombre} cobra {cobro} de renta ({', '.join(llenos)})")
-        self.robar(j)
+        if not self.r.get("robo_al_cierre"):
+            self.robar(j)
         # Paso 2: negociación
         bot.negociar()
         # Paso 3: acciones
@@ -279,10 +335,12 @@ class Partida:
             hecho = bot.accion()
             if not hecho:
                 break
-            if hecho == "capricho" and not self.r.get("capricho_gasta_accion", True):
-                continue  # cumplir el Capricho no consume acción (limitado por capricho_max_por_turno)
+            if hecho == "amigo_libre":  # v1.7: el «¡Amigo!» no gasta acción
+                continue
             usadas += 1
-        # Paso 4: cierre
+        # Paso 4: cierre (v1.6: robás al cerrar, así pensás tu jugada mientras juegan los demás)
+        if self.r.get("robo_al_cierre"):
+            self.robar(j)
         bot.cerrar_turno()
 
     # ------------------------------------------------------------------ caprichos
@@ -332,7 +390,8 @@ class Partida:
         if self.capricho_usado >= self.r["capricho_max_por_turno"]:
             return []
         pool = list(j.mano)
-        extra = [c for c in j.inversion if c.familia in FAMILIAS_RENTA] if self.mania == "recaida" else []
+        # v1.4: las cartas boca abajo (negación) no sirven para Recaída
+        extra = [c for c in j.inversion if c.familia in FAMILIAS_RENTA and c.uid not in j.boca_abajo] if self.mania == "recaida" else []
         ops = []
         for ci, cap in enumerate(self.conq["caprichos"]):
             for combo in self.combos_capricho(cap, pool + extra):
@@ -376,14 +435,17 @@ class Partida:
         resto = [c for c in j.inversion if c not in conservar]
         j.inversion = conservar
         self.barajar_al_mazo(resto)
-        multa = self.transferir(j, self.derecha(j), self.r["crisis_multa"])
+        if self.r.get("crisis_multa_al_banco", True):  # v1.4: la multa va al Banco
+            multa = self.al_banco(j, self.r["crisis_multa"])
+        else:
+            multa = self.transferir(j, self.derecha(j), self.r["crisis_multa"])
         if self.mania == "montana_rusa":
             self.al_banco(j, 3)
         self.log(f"💥 Crisis de Papelón de {j.nombre}: vuelven {len(resto)} cartas al mazo, paga {multa} de multa")
 
     def meter_inversion(self, q, cartas):
         q.inversion.extend(cartas)
-        if not self.r["crisis_solo_por_capricho"] and len(q.inversion) > self.limite_inv:
+        if len(q.inversion) > self.limite_inv:  # la Crisis la dispara cualquier causa
             self.crisis(q)
 
     def barajar_de_inversion(self, q, cartas):
@@ -403,7 +465,7 @@ class Partida:
         if len(j.inversion) > dc["inversion_max"]:
             return False
         otros = max(p.migajas for p in self.jugadores if p is not j)
-        if dc["prohibido_lider"] and j.migajas >= otros:
+        if j.migajas >= otros:  # el líder (o quien empata la punta) no puede salir
             return False
         return True
 
@@ -437,13 +499,15 @@ class Partida:
     def resolver_ataque(self, actor, obj, pierde=0, toca_mano=False):
         """Devuelve None si el efecto se cancela; si no, un dict de modificadores."""
         carta = self.carta_en_juego
-        if obj.necesito_tiempo:
+        bot = self.bots[obj.idx]
+        # v1.4: Necesito tiempo puede dejar pasar un «¡Amigo!» que querés aceptar
+        deja_pasar = carta is not None and carta.id == "darse_cuenta" and bot.en_salida()
+        if obj.necesito_tiempo and not deja_pasar:
             self.archivo.append(obj.necesito_tiempo)
             obj.necesito_tiempo = None
             self.stats["reacciones"] += 1
             self.log(f"   ⏳ {obj.nombre} tenía 'Necesito tiempo': se cancela")
             return None
-        bot = self.bots[obj.idx]
         cancelable = carta.familia == "HISTERIQUEO" or carta.id == "darse_cuenta"
         sev = 3 if (carta.es_red_flag or carta.id == "darse_cuenta") else (2 if pierde >= 2 or toca_mano else 1)
         if cancelable and obj.tiene("ocupado") and bot.quiere_reaccionar(sev, "ocupado"):
@@ -458,7 +522,8 @@ class Partida:
             elif obj.tiene("no_vi") and bot.quiere_reaccionar(sev, "no_vi"):
                 self._usar_reaccion(obj, "no_vi")
                 mods["reduccion"] = 2
-        if toca_mano and obj.mano and obj.tiene("no_parece") and bot.quiere_reaccionar(sev, "no_parece"):
+        # v1.4: una sola reacción por efecto y por jugador; las reacciones no se responden
+        if toca_mano and obj.mano and not mods["reduccion"] and obj.tiene("no_parece") and bot.quiere_reaccionar(sev, "no_parece"):
             self._usar_reaccion(obj, "no_parece")
             mods["elige"] = True
         if self.mania == "premio_consuelo" and carta.familia == "HISTERIQUEO":

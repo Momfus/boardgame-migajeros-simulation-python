@@ -6,7 +6,7 @@ Endpoints:
   GET  /api/salud                 → {"ok": true}
   GET  /api/config                → config/variantes.json
   PUT  /api/config                → guarda config/variantes.json (deja copia en config/variantes.backup.json)
-  GET  /api/datos                 → cartas v1.1, v1.2, v1.3 y conquistas (referencia del GDD)
+  GET  /api/datos                 → las 72 cartas (v1.4, mismas que v1.3) y las 8 Conquistas
   POST /api/simular               → {variantes, jugadores, partidas, semilla} inicia una corrida en segundo plano
   GET  /api/simular/estado        → estado y progreso de la corrida
   GET  /api/resultados            → salida/resumen.json de la última corrida
@@ -21,7 +21,7 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from migajeros.config import RAIZ, cargar_cartas, cargar_config, cargar_conquistas
+from migajeros.config import RAIZ, cargar_cartas, cargar_config, cargar_conquistas, limpiar_config
 
 PUERTO = 8765
 CONFIG = RAIZ / "config" / "variantes.json"
@@ -97,9 +97,7 @@ class Manejador(BaseHTTPRequestHandler):
         if ruta == "/api/config":
             return self._json(json.loads(CONFIG.read_text(encoding="utf-8")))
         if ruta == "/api/datos":
-            return self._json({"cartas": cargar_cartas("v1_1"), "cartas_v1_2": cargar_cartas("v1_2"),
-                               "cartas_v1_3": cargar_cartas("v1_3"),
-                               "conquistas": cargar_conquistas()})
+            return self._json({"cartas": cargar_cartas(), "conquistas": cargar_conquistas()})
         if ruta == "/api/exportar":
             from migajeros import paquetes
             from urllib.parse import parse_qs, urlparse
@@ -128,7 +126,8 @@ class Manejador(BaseHTTPRequestHandler):
             if not mesa:
                 return self._json({"activa": False})
             ver_todo = "ver_todo=1" in self.path
-            return self._json(dict(mesa.estado(ver_todo), activa=True))
+            ver_turno = "ver_turno=1" in self.path  # el jugador del turno pidió ver sus cartas
+            return self._json(dict(mesa.estado(ver_todo, ver_turno), activa=True))
         if ruta == "/api/simular/estado":
             return self._json(estado)
         if ruta == "/api/resultados":
@@ -154,6 +153,7 @@ class Manejador(BaseHTTPRequestHandler):
                     if clave not in datos:
                         raise ValueError(f"falta la sección '{clave}'")
                 shutil.copy(CONFIG, CONFIG.with_name("variantes.backup.json"))
+                datos = limpiar_config(datos)  # descarta parámetros de reglamentos viejos (escalado, version_cartas...)
                 CONFIG.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
                 cargar_config()  # valida que se pueda leer
                 return self._json({"ok": True})
@@ -193,7 +193,7 @@ class Manejador(BaseHTTPRequestHandler):
             try:
                 if MESA["actual"]:
                     MESA["actual"].cerrar()
-                MESA["actual"] = Mesa(p.get("variante") or "v1_3_oficial", p.get("jugadores") or [], p.get("conquista") or None,
+                MESA["actual"] = Mesa(p.get("variante") or "v1_6_oficial", p.get("jugadores") or [], p.get("conquista") or None,
                                       p.get("semilla"), bool(p.get("pausa_ia", True)), bool(p.get("sortear")))
             except Exception as e:  # noqa: BLE001
                 return self._json({"error": str(e)}, 400)
@@ -222,7 +222,7 @@ class Manejador(BaseHTTPRequestHandler):
             from migajeros.simulador import una_partida
             p = self._leer_json()
             sim, variantes = cargar_config()
-            nombre = p.get("variante") or "v1_1_oficial"
+            nombre = p.get("variante") or "v1_6_oficial"
             if nombre not in variantes:
                 return self._json({"error": f"variante desconocida: {nombre}"}, 400)
             semilla = p.get("semilla")
@@ -232,7 +232,8 @@ class Manejador(BaseHTTPRequestHandler):
                                           narrar=True, conquista_id=p.get("conquista") or None)
             except Exception as e:  # noqa: BLE001
                 return self._json({"error": str(e)}, 400)
-            return self._json({"resultado": res, "lineas": lineas, "semilla": semilla})
+            turnos = res.pop("turnos_narrados", [])
+            return self._json({"resultado": res, "lineas": lineas, "turnos": turnos, "semilla": semilla})
         return self._json({"error": "no encontrado"}, 404)
 
 

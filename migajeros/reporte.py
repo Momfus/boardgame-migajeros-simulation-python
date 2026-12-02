@@ -22,6 +22,10 @@ def guardar_csv(filas, ruta):
         w.writerows(filas)
 
 
+# v1.6: duración estimada en mesa = turnos × segundos por turno (cronometrado a ojo en mesas de prueba: 35–40 s con trato)
+SEGUNDOS_POR_TURNO = 38
+
+
 def resumir(filas):
     g = defaultdict(list)
     for f in filas:
@@ -38,12 +42,21 @@ def resumir(filas):
             "rondas": prom("rondas"), "turnos": prom("turnos"), "caprichos": prom("caprichos"),
             "crisis": prom("crisis"), "rf_accion": prom("rf_accion"), "dc_intervencion": prom("dc_intervencion"),
             "reacciones": prom("reacciones"), "tratos": prom("tratos"),
-            # v1.2
+            # v1.7: contadores de uso de acciones
+            "compras_mercado": sum(float(f.get("compras_mercado", 0) or 0) for f in fs) / n,
+            "releer": sum(float(f.get("releer", 0) or 0) for f in fs) / n,
+            "renovar": sum(float(f.get("renovar", 0) or 0) for f in fs) / n,
+            "trueques_descarte": sum(float(f.get("trueques_descarte", 0) or 0) for f in fs) / n,
+            "borrador_guardadas": sum(float(f.get("borrador_guardadas", 0) or 0) for f in fs) / n,
+            "amigo_libre": sum(float(f.get("amigo_libre", 0) or 0) for f in fs) / n,
             "bono_trato": sum(f.get("bono_trato", 0) for f in fs) / n,
-            "rey_banco_vacio": 100 * sum(f.get("rey_banco_vacio", 0) for f in fs) / n,
             "pago_lider": sum(f.get("pago_lider", 0) for f in fs) / n,
             "dc_negarse": sum(f.get("dc_negarse", 0) for f in fs) / n,
             "dc_aceptar": sum(f.get("dc_aceptar", 0) for f in fs) / n,
+            "promesas": sum(float(f.get("promesas", 0) or 0) for f in fs) / n,
+            "promesas_cumplidas": sum(float(f.get("promesas_cumplidas", 0) or 0) for f in fs) / n,
+            "promesas_rotas": sum(float(f.get("promesas_rotas", 0) or 0) for f in fs) / n,
+            "minutos": prom("turnos") * SEGUNDOS_POR_TURNO / 60,
         }
     return res
 
@@ -86,7 +99,7 @@ def barras(categorias, series, titulo, unidad="%", ref=None, ymax=None, alto=300
 def generar_html(filas, variantes, jugadores, ruta, objetivo_dc=30):
     R = resumir(filas)
     nombres = list(variantes)
-    base = "v1_1_oficial" if "v1_1_oficial" in nombres else nombres[0]
+    base = "v1_6_oficial" if "v1_6_oficial" in nombres else nombres[0]
     js = sorted(jugadores)
     ser = lambda clave: [(f"{n} jugadores", COLORES_J[n], [R[(v, n)][clave] for v in nombres]) for n in js]
 
@@ -116,7 +129,9 @@ def generar_html(filas, variantes, jugadores, ruta, objetivo_dc=30):
             ("trabada", "% Trabada", "{:.1f}"), ("rondas", "Rondas", "{:.1f}"), ("turnos", "Turnos", "{:.1f}"),
             ("caprichos", "Caprichos", "{:.1f}"), ("crisis", "Crisis", "{:.2f}"), ("rf_accion", "Red Flags como acción", "{:.1f}"),
             ("dc_intervencion", "«¡Amigo, Date Cuenta!»", "{:.1f}"), ("reacciones", "Reacciones", "{:.1f}"), ("tratos", "Tratos", "{:.1f}"),
-            ("rey_banco_vacio", "% Banco vacío", "{:.1f}"), ("pago_lider", "Paga el líder", "{:.2f}"), ("dc_negarse", "Se niega", "{:.2f}"), ("dc_aceptar", "Acepta", "{:.2f}")]
+            ("bono_trato", "Bono de Trato", "{:.2f}"), ("pago_lider", "Paga el líder", "{:.2f}"), ("dc_negarse", "Se niega", "{:.2f}"), ("dc_aceptar", "Acepta", "{:.2f}"),
+            ("compras_mercado", "Mercado", "{:.1f}"), ("releer", "Releer el Chat", "{:.2f}"), ("renovar", "Renovar", "{:.1f}"),
+            ("trueques_descarte", "Trueque de Descarte", "{:.2f}"), ("borrador_guardadas", "Borrador (guardadas)", "{:.1f}"), ("amigo_libre", "«¡Amigo!» sin acción", "{:.2f}")]
     t = ["<h2>3. Tabla completa (promedios por partida)</h2><div class='tabla'><table><tr><th>Variante</th><th>J</th>"
          + "".join(f"<th>{c[1]}</th>" for c in cols) + "</tr>"]
     for v in nombres:
@@ -155,20 +170,18 @@ def generar_html(filas, variantes, jugadores, ruta, objetivo_dc=30):
         ("Rondas", "#7A1C24", [sum(f["rondas"] for f in por_c[c]) / len(por_c[c]) for c in conqs])],
         "Rondas promedio según la Conquista", unidad=""))
 
-    # Posición (v1.1 y, si está, v1.2)
+    # Posición
     asientos = list(range(1, max(js) + 1))
-    for vb in [x for x in (base, "v1_3_oficial") if x in nombres and (x == base or x != base)]:
+    for vb in [base]:
         fv = [f for f in filas if f["variante"] == vb]
         partes.append(f"<h2>6. Ventaja por orden de turno ({html.escape(vb)})</h2><p>Si el J1 gana mucho más que el resto, "
-                      "conviene compensar a los que juegan después (v1.2+: Migajas extra por asiento).</p>")
+                      "la compensación de Migajas por asiento no alcanza.</p>")
         ser_s = []
         for n in js:
             fs = [f for f in fv if f["jugadores"] == n]
             ser_s.append((f"{n} jugadores", COLORES_J[n],
                           [100 * sum(f["ganador_posicion"] == a for f in fs) / len(fs) if a <= n and fs else 0 for a in asientos]))
         partes.append(barras([f"J{a}" for a in asientos], ser_s, f"% de victorias según el asiento ({vb})"))
-        if vb == "v1_3_oficial" and base == "v1_3_oficial":
-            break
 
     # Reglas de cada variante
     cambios = ["<h2>7. Qué cambia cada variante</h2><ul>"]
@@ -195,7 +208,7 @@ figcaption{{font-weight:600;margin-bottom:6px}} .graf{{width:100%;min-width:560p
 th,td{{border:1px solid var(--bo);padding:5px 8px;text-align:right}} th{{text-align:center}} td:first-child{{text-align:left}}
 .lejos{{color:#B82025;font-weight:700}} .nota{{font-size:.85em}}
 </style></head><body><main><header><h1>Migajeros · Reporte de simulación</h1>
-<p>GDD v1.1 / v1.2 / v1.3 · {datetime.now().strftime('%d/%m/%Y %H:%M')} · Variantes: {html.escape(', '.join(nombres))} · Jugadores: {', '.join(map(str, js))}</p></header>
+<p>Reglamento v1.3 (mazo fijo de 72 + 8 Conquistas) · {datetime.now().strftime('%d/%m/%Y %H:%M')} · Variantes: {html.escape(', '.join(nombres))} · Jugadores: {', '.join(map(str, js))}</p></header>
 {''.join(partes)}
 <p class="nota">Los bots son una aproximación: sirven para comparar variantes entre sí, no para predecir exactamente una mesa real. Supuestos de reglas en revisiones-migajeros.md.</p>
 </main></body></html>"""

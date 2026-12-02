@@ -5,7 +5,7 @@ Formato (formato "migajeros-config", versión 1):
     "formato": "migajeros-config", "version": 1,
     "nombre": "Mi set", "descripcion": "...", "creado": "2026-11-28T20:30:00",
     "config": { ... config/variantes.json completo (reglas base, variantes, bots, simulación) ... },
-    "datos":  { "cartas.json": {...}, "cartas_v1_2.json": {...}, "cartas_v1_3.json": {...}, "conquistas.json": {...} }
+    "datos":  { "cartas_v1_3.json": {...}, "conquistas.json": {...} }
   }
 
 Sirve para:
@@ -17,9 +17,11 @@ import re
 import shutil
 from datetime import datetime
 
-from .config import RAIZ, cargar_cartas, cargar_config, cargar_conquistas
+from .config import RAIZ, cargar_cartas, cargar_config, cargar_conquistas, limpiar_config
 
 FORMATO = "migajeros-config"
+# Únicos archivos de datos vigentes. Los de reglamentos viejos (cartas.json v1.1, cartas_v1_2.json) se ignoran al importar.
+ARCHIVOS_DATOS = ("cartas_v1_3.json", "conquistas.json")
 CONFIG = RAIZ / "config" / "variantes.json"
 DATOS = RAIZ / "data"
 SETS = RAIZ / "sets"
@@ -48,8 +50,16 @@ def armar(nombre="Configuración actual", descripcion=""):
         "formato": FORMATO, "version": 1, "nombre": nombre, "descripcion": descripcion,
         "creado": datetime.now().isoformat(timespec="seconds"),
         "config": _leer(CONFIG),
-        "datos": {p.name: _leer(p) for p in sorted(DATOS.glob("*.json"))},
+        "datos": {n: _leer(DATOS / n) for n in ARCHIVOS_DATOS},
     }
+
+
+def normalizar_cartas(contenido):
+    """Pasa el formato viejo ("escala": [3, 3, 4]) al vigente ("copias": 3): el mazo ya no escala."""
+    for c in contenido.get("cartas", []):
+        if "escala" in c:
+            c.setdefault("copias", len(c.pop("escala")))
+    return contenido
 
 
 def validar(paquete):
@@ -72,7 +82,8 @@ def validar(paquete):
 def resumen(paquete):
     cfg = paquete.get("config", {})
     datos = paquete.get("datos", {})
-    cartas = {n: sum(len(c.get("escala", [])) for c in d.get("cartas", [])) for n, d in datos.items() if n.startswith("cartas")}
+    cartas = {n: sum(c.get("copias", len(c.get("escala", []))) for c in d.get("cartas", []))
+              for n, d in datos.items() if n in ARCHIVOS_DATOS and n.startswith("cartas")}
     return {
         "nombre": paquete.get("nombre", ""), "descripcion": paquete.get("descripcion", ""), "creado": paquete.get("creado", ""),
         "variantes": list(cfg.get("variantes", {})),
@@ -89,14 +100,17 @@ def aplicar(paquete):
     previos = {"config": CONFIG.read_text(encoding="utf-8"),
                "datos": {p.name: p.read_text(encoding="utf-8") for p in DATOS.glob("*.json")}}
     try:
-        _escribir(CONFIG, paquete["config"])
+        _escribir(CONFIG, limpiar_config(paquete["config"]))
         for nombre, contenido in (paquete.get("datos") or {}).items():
-            _escribir(DATOS / nombre, contenido)
+            if nombre in ARCHIVOS_DATOS:
+                _escribir(DATOS / nombre, normalizar_cartas(contenido) if nombre.startswith("cartas") else contenido)
         # chequeo: que se pueda leer todo
         cargar_config()
         cargar_conquistas()
-        for v in ("v1_1", "v1_2", "v1_3"):
-            cargar_cartas(v)
+        cartas = cargar_cartas()
+        total = sum(int(c.get("copias", 0)) for c in cartas)
+        if total != 72:
+            raise ValueError(f"El mazo tiene que tener 72 cartas (tiene {total}). El mazo es fijo en toda escala.")
     except Exception:
         CONFIG.write_text(previos["config"], encoding="utf-8")
         for nombre, txt in previos["datos"].items():

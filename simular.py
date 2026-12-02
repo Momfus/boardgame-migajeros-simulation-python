@@ -1,12 +1,12 @@
-"""Simulador de Migajeros (GDD v1.1 y reglamento v1.2).
+"""Simulador de Migajeros (reglamento v1.4: mazo fijo de 72 cartas + 8 Conquistas en toda escala).
 
 Uso rápido:
   python3 simular.py                       # todas las variantes, 3 a 6 jugadores, genera el reporte
   python3 simular.py --partidas 100        # menos partidas (más rápido)
-  python3 simular.py --variantes v1_1_oficial,meta_25 --jugadores 4,6
+  python3 simular.py --variantes v1_6_oficial --jugadores 4,6
   python3 simular.py --narrar --jugadores 4             # cuenta una partida jugada paso a paso
   python3 simular.py --narrar --conquista casi_algo --semilla 7
-  python3 simular.py --validar             # chequea mazos e invariantes (cartas y Migajas) de cada variante
+  python3 simular.py --validar             # chequea el mazo e invariantes (cartas y Migajas) de cada variante
   python3 simular.py --abrir               # abre el reporte en el navegador al terminar
 """
 import argparse
@@ -14,63 +14,36 @@ import sys
 import time
 import webbrowser
 
-from pathlib import Path
-
 from migajeros.config import RAIZ, cargar_cartas, cargar_config, cargar_conquistas
-from migajeros.mazo import armar_mazo
-
-ESPERADO = {3: (66, 5, 2), 4: (68, 6, 3), 5: (70, 8, 3), 6: (72, 9, 4)}  # GDD v1.1 sin escalado propio
-NO_ESCALABLES = 59  # 72 - 9 Red Flags - 4 Darse Cuenta
-
-
-def esperado(reglas, n):
-    """(cartas, red flags, darse cuenta) que debería tener el mazo de una variante en n jugadores."""
-    esc = reglas.get("escalado") or {}
-    rf = (esc.get("red_flags") or {}).get(str(n))
-    dc = (esc.get("darse_cuenta") or {}).get(str(n))
-    rf = ESPERADO[n][1] if rf is None else rf
-    dc = ESPERADO[n][2] if dc is None else dc
-    return NO_ESCALABLES + rf + dc, rf, dc
+from migajeros.mazo import CARTAS_MAZO, DARSE_CUENTA_MAZO, RED_FLAGS_MAZO, armar_mazo
 
 
 def validar(partidas_chequeo=10):
-    """Chequea el mazo de cada variante y corre partidas verificando invariantes en cada turno:
-    total de cartas constante y Migajas conservadas (Banco + jugadores = banco_total)."""
+    """Chequea que el mazo sea el fijo (72 cartas, 9 Red Flags, 4 Darse Cuenta distintas) y corre partidas de cada
+    variante verificando invariantes en cada turno: total de cartas constante y Migajas conservadas."""
     from migajeros.simulador import una_partida
     sim, variantes = cargar_config()
     print(f"Conquistas: {len(cargar_conquistas())} | Variantes: {len(variantes)}\n")
-    ok_total = True
-    print("1) Mazo de v1_1_oficial (iconos 3+/4+/5+/6, sin escalado en config)")
-    print("Jug | Cartas | Red Flags | Darse Cuenta | OK")
-    for n in (3, 4, 5, 6):
-        mazo = armar_mazo(cargar_cartas("v1_1"), n)
-        rf = sum(c.es_red_flag for c in mazo)
-        dc = sum(c.id == "darse_cuenta" for c in mazo)
-        ok = (len(mazo), rf, dc) == ESPERADO[n]
-        ok_total &= ok
-        print(f" {n}  |  {len(mazo):>3}   |    {rf:>2}     |      {dc}       | {'sí' if ok else 'NO'}")
-    print("\n2) Mazo e invariantes por variante "
-          f"({partidas_chequeo} partidas por escala, chequeo en cada turno)")
+    mazo = armar_mazo(cargar_cartas())
+    rf = sum(c.es_red_flag for c in mazo)
+    dc = sum(c.id == "darse_cuenta" for c in mazo)
+    subs = len({c.sub for c in mazo if c.id == "darse_cuenta"})
+    ok_total = (len(mazo), rf, dc, subs) == (CARTAS_MAZO, RED_FLAGS_MAZO, DARSE_CUENTA_MAZO, 4) and len(cargar_conquistas()) == 8
+    print(f"1) Mazo fijo (igual en 3, 4, 5 y 6 jugadores): {len(mazo)} cartas · {rf} Red Flags · {dc} Darse Cuenta "
+          f"({subs} versiones) · {'OK' if ok_total else 'NO (se esperaban 72 · 9 · 4)'}")
+    print(f"\n2) Invariantes por variante ({partidas_chequeo} partidas por escala, chequeo en cada turno)")
     for nombre, reglas in variantes.items():
-        version = reglas.get("version_cartas", "v1_1")
-        cartas = cargar_cartas(version)
         filas = []
         for n in (3, 4, 5, 6):
-            mazo = armar_mazo(cartas, n, reglas.get("escalado"))
-            rf = sum(c.es_red_flag for c in mazo)
-            dc = sum(c.id == "darse_cuenta" for c in mazo)
-            ok = (len(mazo), rf, dc) == esperado(reglas, n)
-            if version != "v1_1":
-                ok &= len(mazo) == 72 and len({c.sub for c in mazo if c.id == "darse_cuenta"}) == 4
-            err = ""
+            ok, err = True, ""
             try:
                 for k in range(partidas_chequeo):
                     una_partida(dict(reglas, _verificar=True), sim, n, f"validar-{nombre}-{n}-{k}")
             except Exception as e:  # invariantes rotos o efecto mal declarado en el JSON
                 ok, err = False, f" ({e})"
             ok_total &= ok
-            filas.append(f"{n}J:{len(mazo)}c/{rf}RF/{dc}DC{'' if ok else ' NO' + err}")
-        print(f"  {nombre:<22} [{version}] " + " · ".join(filas))
+            filas.append(f"{n}J:{'ok' if ok else 'NO' + err}")
+        print(f"  {nombre:<22} " + " · ".join(filas))
     print("\nTodo OK" if ok_total else "\nHAY ERRORES")
     return ok_total
 
@@ -80,7 +53,7 @@ def lista(txt, tipo=str):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Simulador de Migajeros (GDD v1.1 y v1.2)")
+    ap = argparse.ArgumentParser(description="Simulador de Migajeros (reglamento v1.7)")
     ap.add_argument("--partidas", type=int, help="partidas por variante y por cantidad de jugadores")
     ap.add_argument("--variantes", help="nombres separados por coma (ver config/variantes.json)")
     ap.add_argument("--jugadores", help="ej: 3,4,5,6")
@@ -98,7 +71,7 @@ def main():
     if a.narrar:
         from migajeros.simulador import una_partida
         sim, variantes = cargar_config()
-        nombre = (lista(a.variantes) or ["v1_1_oficial"])[0]
+        nombre = (lista(a.variantes) or ["v1_6_oficial"])[0]
         n = (lista(a.jugadores, int) or [4])[0]
         semilla = a.semilla if a.semilla is not None else int(time.time())
         res, lineas = una_partida(variantes[nombre], sim, n, semilla, narrar=True, conquista_id=a.conquista)

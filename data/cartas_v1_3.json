@@ -1,5 +1,5 @@
 {
-  "_comentario": "Reglamento v1.3 (Migajeros_GDD_v1-2.md, revisión 1.3). Mazo fijo de 72. Cada carta: icono + etiqueta + regla corta + frase. 'efecto' = lista de operaciones declarativas (ver migajeros/efectos_declarativos.py); 'codigo' = efecto en Python (efectos_v1_2.py / efectos.py). Las 4 Darse Cuenta comparten título y se distinguen por 'sub'.",
+  "_comentario": "Reglamento v1.3 (Migajeros_GDD_v1-2.md, revisión 1.3). Mazo fijo de 72 en toda escala (sin iconos 3+/4+/5+/6). Cada carta: icono + etiqueta + regla corta + frase; 'copias' = cuántas hay en la caja. 'efecto' = lista de operaciones declarativas (ver migajeros/efectos_declarativos.py); 'codigo' = efecto escrito en Python (efectos_v1_2.py / efectos.py). Las 4 Darse Cuenta comparten título y se distinguen por 'sub'.",
   "cartas": [
     {
       "id": "buenos_dias",
@@ -8,10 +8,7 @@
       "etiquetas": [
         "MENSAJE"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Material de Caprichos y trueques.",
       "frase": "Buen día hermosa/o, ojalá hoy sí me contestes antes de las 9 de la noche.",
       "icono": "☕"
@@ -23,10 +20,7 @@
       "etiquetas": [
         "AFECTO"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Material de Caprichos y trueques.",
       "frase": "Sé que nos vimos hace dos horas, pero ya siento un vacío existencial.",
       "icono": "🥺"
@@ -38,10 +32,7 @@
       "etiquetas": [
         "AFECTO"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Material de Caprichos y trueques.",
       "frase": "Vi este meme de un gatito triste y pensé automáticamente en lo nuestro.",
       "icono": "🐱"
@@ -53,10 +44,7 @@
       "etiquetas": [
         "ELOGIO"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Material de Caprichos y trueques.",
       "frase": "🔥🔥🔥 (Enviado a 14 historias seguidas a ver si alguna pica).",
       "icono": "🔥"
@@ -68,10 +56,7 @@
       "etiquetas": [
         "ELOGIO"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Material de Caprichos y trueques.",
       "frase": "Nunca conecté así con nadie... desde el martes pasado.",
       "icono": "🏆"
@@ -83,10 +68,7 @@
       "etiquetas": [
         "REGALO"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Al pagar un Capricho con ella, si te quedan menos de 3 cartas, robá 1.",
       "frase": "Te traje un alfajor, ahora casémonos.",
       "icono": "🍫"
@@ -98,10 +80,7 @@
       "etiquetas": [
         "PLAN"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Material de Caprichos y trueques.",
       "frase": "Hay que vernos sí o sí esta semana, después hablamos bien qué día.",
       "icono": "📅"
@@ -113,10 +92,7 @@
       "etiquetas": [
         "CONVERSACION"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Material de Caprichos y trueques.",
       "frase": "Perdón por el podcast, ponelo en x2 que te cuento un detallito.",
       "icono": "🎙️"
@@ -128,9 +104,7 @@
       "etiquetas": [
         "PUBLICO"
       ],
-      "escala": [
-        3
-      ],
+      "copias": 1,
       "regla": "Material de Caprichos y trueques.",
       "frase": "Subí una foto de tu codo para que sepan que estoy con alguien.",
       "icono": "📸"
@@ -142,10 +116,7 @@
       "etiquetas": [
         "PUBLICO"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "En tu Inversión cuenta como 2 Atención para la renta.",
       "frase": "Armé una lista de Mejores Amigos donde estás vos solo/a. Mirame.",
       "icono": "💚"
@@ -157,10 +128,7 @@
       "etiquetas": [
         "CUIDADO"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Material de Caprichos y trueques.",
       "frase": "Nadie me preguntó si llegué vivo/a, pero aviso por las dudas.",
       "icono": "🏠"
@@ -172,11 +140,7 @@
       "etiquetas": [
         "DISTANCIA"
       ],
-      "escala": [
-        3,
-        3,
-        3
-      ],
+      "copias": 3,
       "regla": "Ganá 1 🍞. Un rival pierde 1 🍞.",
       "frase": "La conversación venía re bien, así que procedo a desaparecer tres semanas.",
       "icono": "👻",
@@ -204,10 +168,7 @@
       "etiquetas": [
         "INTENSIDAD"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Ganá 2 🍞 y meté 1 carta de tu mano en tu Inversión.",
       "frase": "Ya elegí el nombre de nuestros tres hijos, ¿qué hacés el viernes?",
       "icono": "💘",
@@ -229,11 +190,7 @@
       "etiquetas": [
         "MANIPULACION"
       ],
-      "escala": [
-        3,
-        3,
-        3
-      ],
+      "copias": 3,
       "regla": "Mirá la mano de un rival: llevate 1 carta y dale 1 tuya.",
       "frase": "Ah, ¿encima te enojás vos porque yo me olvidé de tu cumpleaños?",
       "icono": "🍳",
@@ -246,10 +203,7 @@
       "etiquetas": [
         "DOSIS"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Ganá 1 🍞. Hasta 2 rivales pierden 1 🍞.",
       "frase": "Le pongo un 'me gusta' cada veinte días para que no se olvide de mí.",
       "icono": "🥖",
@@ -278,10 +232,7 @@
       "etiquetas": [
         "CONTROL"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Un rival elige: pierde 2 🍞 o cambiás 1 carta suya por 1 tuya.",
       "frase": "¿Quién es ese tal 'Banco Provincia' que te manda tantos mails?",
       "icono": "🔭",
@@ -294,10 +245,7 @@
       "etiquetas": [
         "DRAMA"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Ganá 1 🍞. De dos rivales, el más rico pierde 2 🍞; ellos cambian 2 cartas al azar.",
       "frase": "Chicos, miren lo que me acaba de poner, abro debate urgente.",
       "icono": "📱",
@@ -310,10 +258,7 @@
       "etiquetas": [
         "EX"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Recuperá 1 Histeriqueo del Archivo y ganá 1 🍞.",
       "frase": "Borrón y cuenta nueva, esta vez seguro funciona.",
       "icono": "🪨",
@@ -336,11 +281,7 @@
         "DISTANCIA",
         "SENAL"
       ],
-      "escala": [
-        3,
-        3,
-        3
-      ],
+      "copias": 3,
       "regla": "Un rival pierde 2 🍞 y mete 1 carta de su mano al azar en su Inversión.",
       "frase": "Desactivó la última conexión pero acaba de subir un TikTok.",
       "icono": "🚩",
@@ -369,11 +310,7 @@
         "MANIPULACION",
         "SENAL"
       ],
-      "escala": [
-        3,
-        3,
-        3
-      ],
+      "copias": 3,
       "regla": "Barajá 2 cartas de la Inversión de un rival y sacale 1 carta al azar.",
       "frase": "Me dijo que no busca nada con nadie, pero con vos sí, pero sin compromiso.",
       "icono": "🚩",
@@ -402,11 +339,7 @@
         "CONTROL",
         "SENAL"
       ],
-      "escala": [
-        3,
-        3,
-        3
-      ],
+      "copias": 3,
       "regla": "El líder pierde 2 🍞. Barajá 1 carta de tu Inversión o pasásela a la suya.",
       "frase": "Mandame ubicación en tiempo real así sé que llegaste bien.",
       "icono": "🚩",
@@ -419,11 +352,7 @@
       "etiquetas": [
         "EVASION"
       ],
-      "escala": [
-        3,
-        3,
-        3
-      ],
+      "copias": 3,
       "reaccion": true,
       "regla": "⚡ Cancelá un Histeriqueo, Red Flag o «¡Amigo!» que te apunte.",
       "frase": "Tuve una semana re complicada (estuve mirando el techo cuatro días).",
@@ -437,10 +366,7 @@
       "etiquetas": [
         "EVASION"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "reaccion": true,
       "regla": "⚡ Perdé hasta 2 🍞 menos.",
       "frase": "Uh, me anda re mal WhatsApp, recién me entran todos los mensajes.",
@@ -454,10 +380,7 @@
       "etiquetas": [
         "JUSTIFICACION"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "reaccion": true,
       "regla": "⚡ Si te sacan o mueven una carta de la mano, elegís vos cuál.",
       "frase": "Es una prima lejana de parte de mi tío, te juro que nada que ver.",
@@ -471,10 +394,7 @@
       "etiquetas": [
         "LIMITE"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "reaccion": false,
       "regla": "Tu turno: dejala frente a vos. Cancela la próxima carta que te apunte.",
       "frase": "No sos vos, soy yo que necesito reencontrarme conmigo mismo/a.",
@@ -488,10 +408,7 @@
       "etiquetas": [
         "LIMITE"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "reaccion": true,
       "regla": "⚡ Rechazá cartas que te pasen a tu Inversión y robá 1.",
       "frase": "Me encantás, pero justo ahora estoy enfocado/a en mi crecimiento personal.",
@@ -505,10 +422,7 @@
       "etiquetas": [
         "EVASION"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "reaccion": true,
       "regla": "⚡ Cancelá una pérdida de 🍞 y robá 1. Vale como cualquier Excusa.",
       "frase": "¿Que anoche te mandé 18 audios llorando? Jaja, me habrán hackeado.",
@@ -524,9 +438,7 @@
       "etiquetas": [
         "SALIDA"
       ],
-      "escala": [
-        3
-      ],
+      "copias": 1,
       "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: la carta de arriba del mazo va boca abajo a tu Inversión. ACEPTAR: perdé 3 🍞 y barajá 2 de tu Inversión.",
       "frase": "Salí de ahí, maravilla.",
       "icono": "💡",
@@ -568,9 +480,7 @@
       "etiquetas": [
         "SALIDA"
       ],
-      "escala": [
-        3
-      ],
+      "copias": 1,
       "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: la carta de arriba del mazo va boca abajo a tu Inversión y descartás 1 al azar. ACEPTAR: perdé 2 🍞.",
       "frase": "Dos tildes azules desde el martes. No es mala señal, es LA señal.",
       "icono": "💡",
@@ -612,9 +522,7 @@
       "etiquetas": [
         "SALIDA"
       ],
-      "escala": [
-        3
-      ],
+      "copias": 1,
       "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: dale 1 carta de tu mano (elegís vos). ACEPTAR: perdé 2 🍞 y barajá 1 de tu Inversión.",
       "frase": "Hice zoom, subrayé en rojo y lo mandé al grupo. Mirá.",
       "icono": "💡",
@@ -656,9 +564,7 @@
       "etiquetas": [
         "SALIDA"
       ],
-      "escala": [
-        3
-      ],
+      "copias": 1,
       "regla": "A: si cumplís lo de tu escala, ganás. B: el objetivo elige. NEGARSE: ganá 1 🍞 y las 3 de arriba del mazo van boca abajo a tu Inversión. ACEPTAR: perdé 4 🍞, barajá toda tu Inversión y robá 1.",
       "frase": "Votamos 7 a 0. Hasta tu mamá votó.",
       "icono": "💡",
@@ -706,11 +612,7 @@
       "etiquetas": [
         "SALIDA"
       ],
-      "escala": [
-        3,
-        3,
-        3
-      ],
+      "copias": 3,
       "regla": "Barajá 3 de tu Inversión y pagá 1 🍞, o un rival baraja 3 de la suya y pierde 1 🍞. Robá 1.",
       "frase": "Mi psicólogo/a ya te conoce por nombre, apellido y signo del zodíaco.",
       "icono": "🛋️",
@@ -763,10 +665,7 @@
       "etiquetas": [
         "SALIDA"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Cambiá 2 cartas de tu Inversión con otro, o barajá 2, pagá 1 🍞 y robá 1.",
       "frase": "Escuchame una cosa: no te dejó en visto sin querer, está con otro/a.",
       "icono": "🍺",
@@ -779,10 +678,7 @@
       "etiquetas": [
         "PROTECCION"
       ],
-      "escala": [
-        3,
-        3
-      ],
+      "copias": 2,
       "regla": "Barajá 2 de tu Inversión y pagá 1 🍞. Nadie te apunta hasta tu turno.",
       "frase": "Silencié historias, archivé el chat y borré el número. Soy inimputable.",
       "icono": "🔒",
@@ -807,9 +703,7 @@
       "etiquetas": [
         "PROTECCION"
       ],
-      "escala": [
-        3
-      ],
+      "copias": 1,
       "regla": "Barajá 3 de tu Inversión, pagá 2 🍞 y robá 2.",
       "frase": "Hoy me invité a comer a mí mismo/a y la pasé bárbaro.",
       "icono": "🤗",
@@ -835,9 +729,7 @@
       "etiquetas": [
         "BUSQUEDA"
       ],
-      "escala": [
-        3
-      ],
+      "copias": 1,
       "regla": "Mirá 4 del mazo, quedate 1, el resto al fondo.",
       "frase": "Odio cuando el grupo de WhatsApp acierta el pronóstico completo.",
       "icono": "🙄",

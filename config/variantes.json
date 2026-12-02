@@ -1,5 +1,5 @@
 {
-  "_comentario": "Cada variante hereda de 'base' y pisa solo lo que cambia. Editá este archivo para probar reglas antes de imprimir. Cualquier número de las reglas puede escribirse por escala como {\"3\":..,\"4\":..,\"5\":..,\"6\":..} (v1.2).",
+  "_comentario": "Reglas vigentes: reglamento v1.7 (reglas/Migajeros_GDD.md, revisión 1.7). El mazo es fijo: 72 cartas comunes + 8 Conquistas en toda escala. El balance entre 3 y 6 jugadores se hace con parámetros (cualquier número puede escribirse por escala como {\"3\":..,\"4\":..,\"5\":..,\"6\":..}) y con la meta impresa en cada Conquista (data/conquistas.json). Cada variante hereda de 'base' y pisa solo lo que cambia. La configuración de la v1.6 está en historico/rev-1.6/simulador-config.",
   "simulacion": {
     "partidas_por_escala": 300,
     "jugadores": [
@@ -25,596 +25,205 @@
         "peso_capricho": 1.2,
         "peso_ataque": 0.8,
         "prob_reaccion": 0.6,
-        "desconfianza": 0.7
+        "desconfianza": 0.7,
+        "honestidad": 0.4,
+        "credulidad": 1.0
       },
       "salidor": {
         "modo": "salida",
         "peso_capricho": 0.8,
         "peso_ataque": 0.9,
         "prob_reaccion": 0.8,
-        "desconfianza": 0.8
+        "desconfianza": 0.8,
+        "honestidad": 0.7,
+        "credulidad": 0.9
       },
       "agresivo": {
         "modo": "rey",
         "peso_capricho": 0.9,
         "peso_ataque": 1.6,
         "prob_reaccion": 0.5,
-        "desconfianza": 0.7
+        "desconfianza": 0.7,
+        "honestidad": 0.3,
+        "credulidad": 1.0
       },
       "adaptativo": {
         "modo": "adaptativo",
-        "peso_capricho": 1.0,
-        "peso_ataque": 1.0,
+        "peso_capricho": 1,
+        "peso_ataque": 1,
         "prob_reaccion": 0.7,
-        "desconfianza": 0.7
+        "desconfianza": 0.7,
+        "honestidad": 0.6,
+        "credulidad": 1.0
       },
       "azar": {
         "modo": "azar",
         "prob_reaccion": 0.5,
-        "desconfianza": 0.0
+        "desconfianza": 0,
+        "honestidad": 0.5,
+        "credulidad": 1.0
       }
     },
-    "_desconfianza": "Probabilidad de negarse a pasar Red Flags o Darse Cuenta a quien tiene la Inversión vacía y pocas Migajas."
+    "_desconfianza": "Probabilidad de negarse a pasar Red Flags o Darse Cuenta a quien tiene la Inversión vacía y pocas Migajas.",
+    "_honestidad": "v1.5: probabilidad de cumplir una promesa de un trato. 'credulidad' multiplica cuánto le cree el bot a las promesas ajenas (la confianza arranca en 0,6 y sube o baja con lo que cada uno cumple)."
   },
   "base": {
-    "meta_migajas": 30,
+    "meta_migajas": {
+      "3": 30,
+      "4": 30,
+      "5": 28,
+      "6": 24
+    },
     "migajas_iniciales": 3,
-    "migajas_por_asiento": 0,
+    "migajas_por_asiento": {
+      "3": [
+        0,
+        2,
+        5
+      ],
+      "4": 2,
+      "5": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "6": 1
+    },
+    "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento. v1.7: 3·5·8 / 3·5·7·9 / 3·4·5·6·8 / 3·4·5·6·7·8.",
     "banco_total": 120,
     "mano_max": 5,
-    "borrador_max": 1,
+    "borrador_max": 0,
     "acciones_por_turno": 2,
     "capricho_max_por_turno": 1,
-    "capricho_gasta_accion": true,
     "mercado_cartas": 3,
     "costo_mercado": 2,
     "costo_releer_chat": 3,
     "inversion_limite": 5,
     "renta_umbral": 3,
-    "renta_por_monton": false,
     "crisis_conserva": 1,
     "crisis_multa": 1,
-    "crisis_solo_por_capricho": true,
-    "te_hace_caso_cartas": 3,
+    "crisis_multa_al_banco": true,
+    "_crisis_multa_al_banco": "v1.4: la multa de la Crisis se paga al Banco (antes iba al jugador de la derecha).",
     "darse_cuenta": {
       "red_flags_necesarias": 3,
-      "migajas_max": 12,
-      "prohibido_lider": true,
-      "inversion_max": 0,
-      "_red_flags_necesarias": "Puede ser un número o por jugadores, ej. {\"3\":3,\"4\":3,\"5\":4,\"6\":4}"
-    },
-    "escalado": {
-      "red_flags": {
-        "3": 5,
-        "4": 6,
+      "migajas_max": {
+        "3": 8,
+        "4": 10,
         "5": 8,
-        "6": 9
+        "6": 8
       },
-      "darse_cuenta": {
-        "3": 2,
-        "4": 3,
-        "5": 3,
-        "6": 4
-      }
+      "inversion_max": 0,
+      "_migajas_max": "99 = sin tope. v1.7: 3 Red Flags en todas las escalas y tope 8 · 10 · 8 · 8. Siempre: no ser líder e Inversión vacía."
     },
+    "bono_trato_socio": 1,
+    "_bono_trato_socio": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco.",
+    "bono_trato_sin_lider": false,
+    "_bono_trato_sin_lider": "Variante para probar en mesa: si el socio es el líder (o empata la punta), no cobra el Bono.",
+    "negociacion_quien_me_da_bola": {
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": true
+    },
+    "_negociacion_quien_me_da_bola": "v1.7: oficial con 5 y 6 jugadores. El activo pide una familia en voz alta, cada uno hace UNA oferta y el activo elige (aproximación: los bots no negocian como personas).",
+    "promesas": true,
+    "_promesas": "v1.5: en un trato se pueden prometer Migajas para después. Nada obliga a cumplir: se decide al empezar tu próximo turno.",
+    "recaida_descuento": 2,
+    "_recaida_descuento": "El Ex que Vuelve: un Capricho pagado con una carta de tu Inversión paga esto menos.",
     "conquista": "aleatoria",
     "max_rondas": 60,
-    "version_cartas": "v1_1",
-    "_version_cartas": "'v1_1' = cartas y efectos del GDD v1.1; 'v1_2' = reglamento v1.2 (data/cartas_v1_2.json + efectos_v1_2.py).",
-    "bono_trato_socio": 0,
-    "bono_trato_activo": 0,
-    "bono_trato_cartas_socio": 0,
-    "banco_vacio_corona": false,
-    "banco_sin_fondos": "nada",
-    "impuesto_lider": 0,
-    "_banco_sin_fondos": "'nada' = si el Banco no alcanza no se cobra; 'lider_paga' (v1.3) = el faltante lo paga quien tenga más Migajas.",
-    "recaida_descuento": 0
+    "modificador_meta_conquista": false,
+    "_modificador_meta_conquista": "v1.4–1.6: se sumaba a la meta el modificador impreso en la Conquista (en 6J la mitad). v1.7: false (reemplazado por meta_en_conquista).",
+    "manias": true,
+    "_manias": "false = se juega sin la Manía de la Conquista («Amor Fugaz»).",
+    "releer_chat": true,
+    "trueque_descarte": false,
+    "_releer_chat": "false = no existe Releer el Chat («Amor Fugaz»).",
+    "robo_al_cierre": false,
+    "kit_al_azar": false,
+    "_robo_al_cierre": "Probado en v1.6 y descartado: robar al cerrar el turno baja la Darse Cuenta a ~20% y genera partidas trabadas.",
+    "_kit_al_azar": "Probado en v1.6 y descartado: repartir 3 cartas al azar sube la Darse Cuenta a ~55% (entran Red Flags en la mano inicial).",
+    "_meta_migajas": "v1.7: solo se usa si meta_en_conquista es false (o la Conquista no trae meta_por_escala). En «Amor Fugaz»: 22.",
+    "meta_en_conquista": true,
+    "_meta_en_conquista": "v1.7: la meta del Rey es la impresa en la Conquista para cada escala (data/conquistas.json, 'meta_por_escala').",
+    "_borrador_max": "v1.7: 0 (el Borrador del Chat sale del juego base; variante opcional «Chat privado» con 1).",
+    "_trueque_descarte": "v1.7: false (el Trueque de Descarte sale del juego; true solo para comparar con la v1.6).",
+    "amigo_sin_accion": true,
+    "_amigo_sin_accion": "v1.7: una vez por turno, jugar un «¡Amigo, Date Cuenta!» (modo B) no gasta acción.",
+    "kit_marcadas": [
+      "buenos_dias",
+      "te_extrano",
+      "cumplido",
+      "ghosting",
+      "breadcrumbing",
+      "volvi_ex",
+      "ocupado",
+      "no_vi",
+      "fingir_demencia"
+    ],
+    "_kit_marcadas": "v1.7: el kit inicial (1 Atención, 1 Histeriqueo sin Red Flag y 1 Excusa) sale de las cartas con marca ✦: Mensaje de buenos días ×2, Te extraño ×2, Cumplido genérico ×2 · Ghosting ×3, Breadcrumbing ×2, Volví con mi ex ×1 · Estaba ocupado/a ×3, No vi el mensaje ×2, Fingir Demencia ×1. null = una carta cualquiera de cada familia (hasta la v1.6)."
   },
   "variantes": {
-    "v1_1_oficial": {
-      "_descripcion": "Reglas del GDD v1.1 tal cual (con los defaults de revisiones-migajeros.md)."
+    "v1_7_oficial": {
+      "_descripcion": "Reglamento v1.7 (reglas/Migajeros_GDD.md, revisión 1.7): meta impresa en cada Conquista por escala, 3 Red Flags y tope 8 · 10 · 8 · 8 para salir, «¡Amigo!» sin gastar acción, sin Trueque de Descarte ni Borrador, «¿Quién me da bola?» en 5–6J, 3J con 3·5·8 y kit con marca ✦. Es la base."
     },
-    "meta_25": {
-      "_descripcion": "El Rey se corona con 25 Migajas en vez de 30.",
-      "meta_migajas": 25
-    },
-    "salida_facil_15": {
-      "_descripcion": "Darse Cuenta permite hasta 15 Migajas (en vez de 12).",
-      "darse_cuenta": {
-        "migajas_max": 15
-      }
-    },
-    "renta_por_monton": {
-      "_descripcion": "Cada montón con 3 cartas da +1 Migaja (en vez de +1 total).",
-      "renta_por_monton": true
-    },
-    "inversion_4": {
-      "_descripcion": "La Crisis llega con la 5.ª carta (límite 4 en vez de 5).",
-      "inversion_limite": 4
-    },
-    "mercado_caro": {
-      "_descripcion": "Comprar del Mercado cuesta 3 Migajas.",
-      "costo_mercado": 3
-    },
-    "sin_borrador": {
-      "_descripcion": "Sin Borrador del Chat (no hay carta oculta protegida).",
-      "borrador_max": 0
-    },
-    "menos_rf_5_6j": {
-      "_descripcion": "Menos copias en mesas grandes: 6 Red Flags y 3 Darse Cuenta en 5J y 6J.",
-      "escalado": {
-        "red_flags": {
-          "5": 6,
-          "6": 6
-        },
-        "darse_cuenta": {
-          "6": 3
-        }
-      }
-    },
-    "salida_4rf_5_6j": {
-      "_descripcion": "En 5J y 6J Darse Cuenta pide 4 Red Flags (3 en 3J y 4J).",
+    "v1_7_amor_fugaz": {
+      "_descripcion": "«Amor Fugaz» v1.7, modo introductorio: meta 22 en todas las escalas, 2 Red Flags para salir (3 en 5–6 jugadores) sin tope, sin Manía ni Releer el Chat, trato normal (sin «¿Quién me da bola?»). «¡Amigo!» sin acción. Conquista al azar.",
+      "meta_migajas": 22,
+      "meta_en_conquista": false,
       "darse_cuenta": {
         "red_flags_necesarias": {
-          "3": 3,
-          "4": 3,
-          "5": 4,
-          "6": 4
-        }
-      }
-    },
-    "combo_5_6j": {
-      "_descripcion": "Combina las dos: 6 Red Flags y 3 Darse Cuenta en 5J/6J, y Darse Cuenta pide 4 Red Flags en 5J/6J.",
-      "escalado": {
-        "red_flags": {
-          "5": 6,
-          "6": 6
-        },
-        "darse_cuenta": {
-          "6": 3
-        }
-      },
-      "darse_cuenta": {
-        "red_flags_necesarias": {
-          "3": 3,
-          "4": 3,
-          "5": 4,
-          "6": 4
-        }
-      }
-    },
-    "v1_2_oficial": {
-      "_descripcion": "Reglamento v1.2 (Migajeros_GDD_v1-2.md): mazo fijo de 72 en toda escala, cartas v1.2 (captar atención da Migajas del Banco, Darse Cuenta las quita), parámetros por escala, +2/+1 Migajas por asiento, Bono de Trato +1 al socio y Banco vacío corona al líder.",
-      "version_cartas": "v1_2",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        }
-      },
-      "meta_migajas": {
-        "3": 30,
-        "4": 30,
-        "5": 29,
-        "6": 24
-      },
-      "migajas_iniciales": 3,
-      "migajas_por_asiento": {
-        "3": 2,
-        "4": 2,
-        "5": 1,
-        "6": 1
-      },
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 1,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": true,
-      "darse_cuenta": {
-        "red_flags_necesarias": {
-          "3": 3,
-          "4": 4,
-          "5": 4,
+          "3": 2,
+          "4": 2,
+          "5": 3,
           "6": 3
         },
-        "migajas_max": {
-          "3": 10,
-          "4": 99,
-          "5": 99,
-          "6": 8
-        },
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      }
+        "migajas_max": 99
+      },
+      "manias": false,
+      "releer_chat": false,
+      "negociacion_quien_me_da_bola": false
     },
-    "v1_2_asiento_1": {
-      "_descripcion": "v1.2 con la compensación original del autor: +1 Migaja por asiento en todas las escalas.",
-      "version_cartas": "v1_2",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        }
-      },
-      "meta_migajas": {
-        "3": 30,
-        "4": 30,
-        "5": 29,
-        "6": 24
-      },
-      "migajas_iniciales": 3,
-      "migajas_por_asiento": 1,
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 1,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": true,
+    "v1_7_af_casi_algo": {
+      "_descripcion": "«Amor Fugaz» v1.7 con El Casi Algo fija (la primera partida recomendada): meta 22, 2 Red Flags para salir (3 en 5–6 jugadores), sin tope.",
+      "conquista": "casi_algo",
+      "meta_migajas": 22,
+      "meta_en_conquista": false,
       "darse_cuenta": {
         "red_flags_necesarias": {
-          "3": 3,
-          "4": 4,
-          "5": 4,
+          "3": 2,
+          "4": 2,
+          "5": 3,
           "6": 3
         },
-        "migajas_max": {
-          "3": 10,
-          "4": 99,
-          "5": 99,
-          "6": 8
-        },
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      }
+        "migajas_max": 99
+      },
+      "manias": false,
+      "releer_chat": false,
+      "negociacion_quien_me_da_bola": false
     },
-    "v1_2_sin_asiento": {
-      "_descripcion": "v1.2 sin compensación por orden de turno (todos arrancan con 3).",
-      "version_cartas": "v1_2",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        }
-      },
-      "meta_migajas": {
-        "3": 30,
-        "4": 30,
-        "5": 29,
-        "6": 24
-      },
-      "migajas_iniciales": 3,
-      "migajas_por_asiento": 0,
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 1,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": true,
-      "darse_cuenta": {
-        "red_flags_necesarias": {
-          "3": 3,
-          "4": 4,
-          "5": 4,
-          "6": 3
-        },
-        "migajas_max": {
-          "3": 10,
-          "4": 99,
-          "5": 99,
-          "6": 8
-        },
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      }
+    "v1_7_chat_privado": {
+      "_descripcion": "Variante opcional «Chat privado»: v1.7 con el Borrador del Chat (1 carta oculta al cerrar el turno; sus Red Flags cuentan para salir).",
+      "borrador_max": 1
     },
-    "v1_2_sin_bono": {
-      "_descripcion": "v1.2 sin Bono de Trato (para medir su efecto en la negociación).",
-      "version_cartas": "v1_2",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        }
-      },
-      "meta_migajas": {
-        "3": 30,
-        "4": 30,
-        "5": 29,
-        "6": 24
-      },
-      "migajas_iniciales": 3,
-      "migajas_por_asiento": {
-        "3": 2,
-        "4": 2,
-        "5": 1,
-        "6": 1
-      },
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 0,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": true,
-      "darse_cuenta": {
-        "red_flags_necesarias": {
-          "3": 3,
-          "4": 4,
-          "5": 4,
-          "6": 3
-        },
-        "migajas_max": {
-          "3": 10,
-          "4": 99,
-          "5": 99,
-          "6": 8
-        },
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      }
+    "v1_7_sin_promesas": {
+      "_descripcion": "v1.7 sin promesas en los tratos, para medir cuánto aportan.",
+      "promesas": false
     },
-    "v1_2_bono_cartas": {
-      "_descripcion": "v1.2 con Bono de Trato en cartas (el socio roba 1) en vez de Migajas. Descartada: acelera y favorece al J1.",
-      "version_cartas": "v1_2",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        }
-      },
-      "meta_migajas": {
-        "3": 30,
-        "4": 30,
-        "5": 29,
-        "6": 24
-      },
-      "migajas_iniciales": 3,
-      "migajas_por_asiento": {
-        "3": 2,
-        "4": 2,
-        "5": 1,
-        "6": 1
-      },
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 0,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": true,
-      "darse_cuenta": {
-        "red_flags_necesarias": {
-          "3": 3,
-          "4": 4,
-          "5": 4,
-          "6": 3
-        },
-        "migajas_max": {
-          "3": 10,
-          "4": 99,
-          "5": 99,
-          "6": 8
-        },
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      },
-      "bono_trato_cartas_socio": 1
+    "v1_7_bola_todos": {
+      "_descripcion": "v1.7 con «¿Quién me da bola?» también en 3 y 4 jugadores (opcional en mesa).",
+      "negociacion_quien_me_da_bola": true
     },
-    "v1_2_6j_largo": {
-      "_descripcion": "v1.2 con 6J más largo: meta 26 y 4 Red Flags sin tope en 6J.",
-      "version_cartas": "v1_2",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        }
-      },
-      "meta_migajas": {
-        "3": 30,
-        "4": 30,
-        "5": 29,
-        "6": 26
-      },
-      "migajas_iniciales": 3,
-      "migajas_por_asiento": {
-        "3": 2,
-        "4": 2,
-        "5": 1,
-        "6": 1
-      },
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 1,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": true,
-      "darse_cuenta": {
-        "red_flags_necesarias": {
-          "3": 3,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        },
-        "migajas_max": {
-          "3": 10,
-          "4": 99,
-          "5": 99,
-          "6": 99
-        },
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      }
+    "v1_7_bono_sin_lider": {
+      "_descripcion": "Para probar en mesa: el líder no cobra el Bono de Trato.",
+      "bono_trato_sin_lider": true
     },
-    "v1_2_sin_banco_vacio": {
-      "_descripcion": "v1.2 sin la regla de Banco vacío (si el Banco se agota, nadie cobra y la partida puede trabarse).",
-      "version_cartas": "v1_2",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        }
-      },
-      "meta_migajas": {
-        "3": 30,
-        "4": 30,
-        "5": 29,
-        "6": 24
-      },
-      "migajas_iniciales": 3,
-      "migajas_por_asiento": {
-        "3": 2,
-        "4": 2,
-        "5": 1,
-        "6": 1
-      },
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 1,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": false,
-      "darse_cuenta": {
-        "red_flags_necesarias": {
-          "3": 3,
-          "4": 4,
-          "5": 4,
-          "6": 3
-        },
-        "migajas_max": {
-          "3": 10,
-          "4": 99,
-          "5": 99,
-          "6": 8
-        },
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      }
-    },
-    "v1_2_meta_30": {
-      "_descripcion": "v1.2 con meta 30 y requisitos de v1.1 (3 RF, ≤12) en todas las escalas: muestra por qué hacen falta parámetros por escala.",
-      "version_cartas": "v1_2",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        }
-      },
-      "meta_migajas": 30,
-      "migajas_iniciales": 3,
-      "migajas_por_asiento": {
-        "3": 2,
-        "4": 2,
-        "5": 1,
-        "6": 1
-      },
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 1,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": true,
-      "darse_cuenta": {
-        "red_flags_necesarias": 3,
-        "migajas_max": 12,
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      }
-    },
-    "v1_3_oficial": {
-      "_descripcion": "Reglamento v1.3 (Migajeros_GDD_v1-2.md, revisión 1.3): efectos declarativos en datos, «¡Amigo, Date Cuenta!» con negación boca abajo, la partida termina solo por Rey o Darse Cuenta (si el Banco no alcanza, paga el líder), Recaída paga 2 menos.",
-      "version_cartas": "v1_3",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        }
-      },
-      "meta_migajas": {
-        "3": 30,
-        "4": 30,
-        "5": 29,
-        "6": 24
-      },
-      "migajas_iniciales": 3,
+    "v1_6_anterior": {
+      "_descripcion": "Reglamento v1.6 anterior, para comparar: meta 30 · 30 · 28 · 24 + modificador de la Conquista, Red Flags 3 · 4 · 4 · 3, tope 8 · 18 · sin tope · 8, Borrador, Trueque de Descarte, «¡Amigo!» gasta acción, kit cualquiera, 3J 3·5·7.",
+      "meta_en_conquista": false,
+      "modificador_meta_conquista": true,
       "migajas_por_asiento": {
         "3": 2,
         "4": 2,
@@ -627,12 +236,11 @@
         ],
         "6": 1
       },
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 1,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": false,
+      "borrador_max": 1,
+      "trueque_descarte": true,
+      "amigo_sin_accion": false,
+      "negociacion_quien_me_da_bola": false,
+      "kit_marcadas": null,
       "darse_cuenta": {
         "red_flags_necesarias": {
           "3": 3,
@@ -641,44 +249,31 @@
           "6": 3
         },
         "migajas_max": {
-          "3": 10,
-          "4": 99,
+          "3": 8,
+          "4": 18,
           "5": 99,
           "6": 8
-        },
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      },
-      "banco_sin_fondos": "lider_paga",
-      "impuesto_lider": 0,
-      "_impuesto_lider": "Corte al líder: al empezar su turno, el líder único devuelve esta cantidad al Banco.",
-      "recaida_descuento": 2
-    },
-    "v1_3_corte_lider": {
-      "_descripcion": "v1.3 + corte al líder en 6J: el líder único devuelve 1 Migaja al Banco al empezar su turno.",
-      "version_cartas": "v1_3",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
         }
-      },
+      }
+    },
+    "v1_6_amor_fugaz_anterior": {
+      "_descripcion": "«Amor Fugaz» de la v1.6, para comparar: meta 22 (6J: 20), sin Borrador ni Trueque, «¡Amigo!» gasta acción, kit cualquiera.",
       "meta_migajas": {
-        "3": 30,
-        "4": 30,
-        "5": 29,
-        "6": 24
+        "3": 22,
+        "4": 22,
+        "5": 22,
+        "6": 20
       },
-      "migajas_iniciales": 3,
+      "meta_en_conquista": false,
+      "darse_cuenta": {
+        "red_flags_necesarias": 2,
+        "migajas_max": 99
+      },
+      "manias": false,
+      "releer_chat": false,
+      "negociacion_quien_me_da_bola": false,
+      "amigo_sin_accion": false,
+      "kit_marcadas": null,
       "migajas_por_asiento": {
         "3": 2,
         "4": 2,
@@ -690,167 +285,7 @@
           5
         ],
         "6": 1
-      },
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 1,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": false,
-      "darse_cuenta": {
-        "red_flags_necesarias": {
-          "3": 3,
-          "4": 4,
-          "5": 4,
-          "6": 3
-        },
-        "migajas_max": {
-          "3": 10,
-          "4": 99,
-          "5": 99,
-          "6": 8
-        },
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      },
-      "banco_sin_fondos": "lider_paga",
-      "impuesto_lider": {
-        "3": 0,
-        "4": 0,
-        "5": 0,
-        "6": 1
-      },
-      "_impuesto_lider": "Corte al líder: al empezar su turno, el líder único devuelve esta cantidad al Banco.",
-      "recaida_descuento": 2
-    },
-    "v1_3_banco_vacio": {
-      "_descripcion": "v1.3 con el final de v1.2 por Banco vacío (para comparar).",
-      "version_cartas": "v1_3",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        }
-      },
-      "meta_migajas": {
-        "3": 30,
-        "4": 30,
-        "5": 29,
-        "6": 24
-      },
-      "migajas_iniciales": 3,
-      "migajas_por_asiento": {
-        "3": 2,
-        "4": 2,
-        "5": [
-          0,
-          1,
-          2,
-          3,
-          5
-        ],
-        "6": 1
-      },
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 1,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": true,
-      "darse_cuenta": {
-        "red_flags_necesarias": {
-          "3": 3,
-          "4": 4,
-          "5": 4,
-          "6": 3
-        },
-        "migajas_max": {
-          "3": 10,
-          "4": 99,
-          "5": 99,
-          "6": 8
-        },
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      },
-      "banco_sin_fondos": "nada",
-      "impuesto_lider": 0,
-      "_impuesto_lider": "Corte al líder: al empezar su turno, el líder único devuelve esta cantidad al Banco.",
-      "recaida_descuento": 2
-    },
-    "v1_3_sin_recaida": {
-      "_descripcion": "v1.3 sin el ajuste de Recaída (El Ex que Vuelve sin descuento).",
-      "version_cartas": "v1_3",
-      "escalado": {
-        "red_flags": {
-          "3": 9,
-          "4": 9,
-          "5": 9,
-          "6": 9
-        },
-        "darse_cuenta": {
-          "3": 4,
-          "4": 4,
-          "5": 4,
-          "6": 4
-        }
-      },
-      "meta_migajas": {
-        "3": 30,
-        "4": 30,
-        "5": 29,
-        "6": 24
-      },
-      "migajas_iniciales": 3,
-      "migajas_por_asiento": {
-        "3": 2,
-        "4": 2,
-        "5": [
-          0,
-          1,
-          2,
-          3,
-          5
-        ],
-        "6": 1
-      },
-      "_migajas_por_asiento": "Migajas extra por posición: el 1.º recibe 0, el 2.º 1×, el 3.º 2×... Puede ser número, por jugadores o lista por asiento.",
-      "bono_trato_socio": 1,
-      "bono_trato_activo": 0,
-      "_bono_trato": "Al cerrar el trato de tu turno, tu socio cobra esta cantidad del Banco (y vos bono_trato_activo).",
-      "crisis_solo_por_capricho": false,
-      "banco_vacio_corona": false,
-      "darse_cuenta": {
-        "red_flags_necesarias": {
-          "3": 3,
-          "4": 4,
-          "5": 4,
-          "6": 3
-        },
-        "migajas_max": {
-          "3": 10,
-          "4": 99,
-          "5": 99,
-          "6": 8
-        },
-        "inversion_max": 0,
-        "prohibido_lider": true,
-        "_migajas_max": "99 = sin tope (alcanza con no ser líder)."
-      },
-      "banco_sin_fondos": "lider_paga",
-      "impuesto_lider": 0,
-      "_impuesto_lider": "Corte al líder: al empezar su turno, el líder único devuelve esta cantidad al Banco.",
-      "recaida_descuento": 0
+      }
     }
   }
 }
