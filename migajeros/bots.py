@@ -152,7 +152,7 @@ class Bot:
         return s
 
     def amigo_libre(self):
-        """v1.7: si conviene, juega un «¡Amigo, Date Cuenta!» sin gastar acción (uno por turno)."""
+        """v1.7: si conviene, juega un «¡Date Cuenta!» sin gastar acción (uno por turno)."""
         P, j = self.p, self.j
         if not P.r.get("amigo_sin_accion") or getattr(P, "amigo_libre_usado", True):
             return None

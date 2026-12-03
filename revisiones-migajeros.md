@@ -45,12 +45,12 @@ Decisiones tomadas con el autor y validadas con simulación (bots). El GDD v1.1 
 | 24 | Parámetros por escala: cualquier número puede ser `{"3":..,"4":..,"5":..,"6":..}` | `config.resolver_por_jugadores` (excepto `escalado`) |
 | 25 | Meta del Rey 30/30/29/24; RF para salir 3/4/4/3; tope de Migajas para salir 10/sin tope/sin tope/8 (99 = sin tope) | `meta_migajas`, `darse_cuenta.*` |
 | 26 | Migajas iniciales: 3 + asiento × (2 en 3–4J, 1 en 5–6J) | `migajas_por_asiento` (número, por escala o lista) |
-| 27 | «¡Amigo, Date Cuenta!»: el objetivo elige Negarse / Aceptar; 4 versiones (`sub`: usando, visto, capturas, grupo) | `efectos_v1_2.DC_VARIANTES` |
+| 27 | «¡Date Cuenta!»: el objetivo elige Negarse / Aceptar; 4 versiones (`sub`: usando, visto, capturas, grupo) | `efectos_v1_2.DC_VARIANTES` |
 | 28 | Bono de Trato: el socio cobra +1 del Banco al cerrar el trato del turno | `bono_trato_socio` (también `bono_trato_activo`, `bono_trato_cartas_socio`) |
 | 29 | Crisis también por efectos (la 6.ª carta entra por Love Bombing, Negarse, Actitud Fantasma...) | `crisis_solo_por_capricho: false` |
 | 30 | Banco vacío: se corona quien tenga más Migajas (empate: el que juega más tarde) | `banco_vacio_corona: true` |
 | 31 | Negociación: solo con el activo, de su interés, sin triangular. El bot ya negociaba solo como activo; no ofrece trato si el bono coronaría al socio | `bots.negociar` |
-| 32 | El objetivo de «¡Amigo, Date Cuenta!» decide con una estimación de costo (Migajas × valor subjetivo + cartas perdidas + riesgo de Crisis + si busca salir) | `efectos_v1_2.costos_reaccion` |
+| 32 | El objetivo de «¡Date Cuenta!» decide con una estimación de costo (Migajas × valor subjetivo + cartas perdidas + riesgo de Crisis + si busca salir) | `efectos_v1_2.costos_reaccion` |
 
 ### Hallazgos v1.2
 
@@ -68,7 +68,7 @@ Decisiones tomadas con el autor y validadas con simulación (bots). El GDD v1.1 
 | # | Decisión v1.3 | Parámetro / código |
 |---|---------------|--------------------|
 | 33 | La partida termina solo por Rey o Darse Cuenta. Si el Banco no alcanza para un pago, el faltante lo paga el jugador con más Migajas (si sos vos, el siguiente) | `banco_sin_fondos: "lider_paga"`, `banco_vacio_corona: false` |
-| 34 | Negación: las cartas que entran por negarse a un «¡Amigo!» van boca abajo (sin renta, cuentan para el límite y para Darse Cuenta) | `Jugador.boca_abajo`, ops `invertir` con `boca_abajo` e `invertir_mazo` |
+| 34 | Negación: las cartas que entran por negarse a un «¡Date Cuenta!» van boca abajo (sin renta, cuentan para el límite y para Darse Cuenta) | `Jugador.boca_abajo`, ops `invertir` con `boca_abajo` e `invertir_mazo` |
 | 35 | Las 4 Darse Cuenta se recalibraron (tabla 6.2 del GDD) | `data/cartas_v1_3.json` |
 | 36 | Recaída (El Ex que Vuelve) paga 2 menos si usás una carta de tu Inversión | `recaida_descuento: 2` |
 | 37 | 5J: Migajas por asiento 0,1,2,3,5 (el 5.º arranca con 8) | `migajas_por_asiento: {"5": [0,1,2,3,5]}` |
@@ -80,7 +80,7 @@ Decisiones tomadas con el autor y validadas con simulación (bots). El GDD v1.1 
 
 - **DC 32,8 / 29,7 / 31,4 / 31,1%** en 3/4/5/6J; rondas 9,8 / 10,1 / 9,1 / 6,0; trabadas ≤0,2%; rango entre asientos 1,1 / 3,3 / 3,6 / 2,3 pts.
 - **Banco:** el pago del líder casi no se usa (≈0,4–0,8 Migajas por partida en 5–6J), pero garantiza que nunca falte con qué pagar. Sin el final por Banco vacío no aparecen trabadas.
-- **«¡Amigo!»:** con la negación boca abajo, los objetivos se niegan el 39% de las veces (v1.2: 66%). Por versión: te está usando 27%, te clavó el visto 29%, mirá las capturas 35% y el grupo opina 54%. Quien tiene la Inversión casi llena acepta (negarse le dispara la Crisis); quien va por la corona con lugar libre se niega. Los atacantes eligen objetivos que van a aceptar, y eso baja la tasa de las versiones chicas.
+- **«¡Date Cuenta!»:** con la negación boca abajo, los objetivos se niegan el 39% de las veces (v1.2: 66%). Por versión: te está usando 27%, te clavó el visto 29%, mirá las capturas 35% y el grupo opina 54%. Quien tiene la Inversión casi llena acepta (negarse le dispara la Crisis); quien va por la corona con lugar libre se niega. Los atacantes eligen objetivos que van a aceptar, y eso baja la tasa de las versiones chicas.
 - **Bot:** se corrigió una heurística. Bajarle Migajas a quien busca salir ahora cuenta como ayudarlo, no como dañarlo.
 - **Conquistas:** la dificultad medida contradice la impresa. Love Bomber (2 → 5) y Reina del Visto (2 → 4) son las más duras; Inalcanzable (5 → 3) y Casi Algo (4 → 2) son de las más fáciles. El Ex que Vuelve era muy fácil (92% Rey en ~5 rondas) y con Recaída −2 queda en 78% Rey y 7,7 rondas: sigue siendo la más fácil y es la que usa el manual.
 - **Pendiente para mesa real:** el DC por Conquista va de 17% (Inalcanzable) a 52% (Nada Serio). El 30/70 se cumple en promedio. Si se quiere parejo por Conquista, el próximo paso sería un ajuste por Manía.
@@ -112,7 +112,7 @@ Momfus aprobó aplicar el análisis `analisis-mecanicas-migajeros.md`. Las propu
 | 41 | Modificador de meta impreso en cada Conquista (−5 a +4; en 6J la mitad) | `data/conquistas.json` → `modificador_meta`; se activa con `modificador_meta_conquista` (base: `true`) |
 | 42 | La multa de la Crisis va al Banco (antes, al jugador de la derecha) | `crisis_multa_al_banco` (base: `true`) |
 | 43 | Reacciones ⚡: una por efecto y por jugador, no se responden; "apuntar" = te nombra a vos o a "el líder" si sos vos; empate en la punta lo elige quien juega la carta | `motor.resolver_ataque` (No es lo que parece ya no se suma a otra reacción) |
-| 44 | *Necesito tiempo* puede dejar pasar un «¡Amigo!» que querés aceptar | `motor.resolver_ataque` (el bot lo deja pasar si busca salir) |
+| 44 | *Necesito tiempo* puede dejar pasar un «¡Date Cuenta!» que querés aceptar | `motor.resolver_ataque` (el bot lo deja pasar si busca salir) |
 | 45 | Sin Banco no hay Bono de Trato (cierra el pendiente) | `Partida.bono_para` |
 | 46 | Recaída solo con cartas boca arriba de tu Inversión (cierra el pendiente) | `motor.opciones_capricho` |
 | 47 | Montaña Rusa: renta con 2 cartas en un mismo montón (cierra el pendiente; ya era así en el código) | umbral de renta 2 |
@@ -195,7 +195,7 @@ Se aplican las propuestas de `analisis/propuestas-disenador-sacar-sumar-v1-6.md`
 |---|---------------|--------------------|
 | 68 | Meta del Rey impresa en cada Conquista, un número por escala (sale el modificador de meta) | `meta_en_conquista: true`, `data/conquistas.json` → `meta_por_escala`; `modificador_meta_conquista: false` |
 | 69 | 3 Red Flags para Darse Cuenta en todas las escalas; tope 8 · 10 · 8 · 8 | `darse_cuenta.red_flags_necesarias: 3`, `migajas_max` |
-| 70 | «¡Amigo, Date Cuenta!» no gasta acción (1 por turno) | `amigo_sin_accion: true`; métrica `amigo_libre` |
+| 70 | «¡Date Cuenta!» no gasta acción (1 por turno) | `amigo_sin_accion: true`; métrica `amigo_libre` |
 | 71 | Sale el Trueque de Descarte | `trueque_descarte: false` |
 | 72 | El Borrador del Chat pasa a la variante «Chat privado» | `borrador_max: 0`; variante `v1_7_chat_privado` |
 | 73 | «¿Quién me da bola?» solo en 5–6J | `negociacion_quien_me_da_bola: {"5": true, "6": true}` |

@@ -120,7 +120,7 @@
     },
     "variantes": {
       "v1_3_oficial": {
-        "_descripcion": "Reglamento v1.3 (Migajeros_GDD_v1-2.md, revisión 1.3) tal cual: mazo fijo de 72, tabla por escala, Migajas por asiento, Bono de Trato +1, «¡Amigo!» con negación boca abajo, la partida termina solo por Rey o Darse Cuenta (si el Banco no alcanza, paga el líder), Recaída paga 2 menos."
+        "_descripcion": "Reglamento v1.3 (Migajeros_GDD_v1-2.md, revisión 1.3) tal cual: mazo fijo de 72, tabla por escala, Migajas por asiento, Bono de Trato +1, «¡Date Cuenta!» con negación boca abajo, la partida termina solo por Rey o Darse Cuenta (si el Banco no alcanza, paga el líder), Recaída paga 2 menos."
       }
     }
   },
@@ -481,7 +481,7 @@
           ],
           "copias": 3,
           "reaccion": true,
-          "regla": "⚡ Cancelá un Histeriqueo, Red Flag o «¡Amigo!» que te apunte.",
+          "regla": "⚡ Cancelá un Histeriqueo, Red Flag o «¡Date Cuenta!» que te apunte.",
           "frase": "Tuve una semana re complicada (estuve mirando el techo cuatro días).",
           "icono": "🏃",
           "codigo": "v1_2"

@@ -2,7 +2,7 @@
   "formato": "migajeros-config",
   "version": 1,
   "nombre": "v1.7 oficial",
-  "descripcion": "Reglamento v1.2, revisión 1.7: meta impresa en cada Conquista, 3 Red Flags y tope 8 · 10 · 8 · 8, ¡Amigo! sin acción, kit marcado ✦, sin Trueque ni Borrador (Chat privado opcional), ¿Quién me da bola? en 5–6J, Amor Fugaz 22 con El Casi Algo. Mazo fijo de 72 + 8 Conquistas.",
+  "descripcion": "Reglamento v1.2, revisión 1.7: meta impresa en cada Conquista, 3 Red Flags y tope 8 · 10 · 8 · 8, ¡Date Cuenta! sin acción, kit marcado ✦, sin Trueque ni Borrador (Chat privado opcional), ¿Quién me da bola? en 5–6J, Amor Fugaz 22 con El Casi Algo. Mazo fijo de 72 + 8 Conquistas.",
   "creado": "2026-12-01T23:17:59",
   "config": {
     "_comentario": "Reglas vigentes: reglamento v1.7 (reglas/Migajeros_GDD.md, revisión 1.7). El mazo es fijo: 72 cartas comunes + 8 Conquistas en toda escala. El balance entre 3 y 6 jugadores se hace con parámetros (cualquier número puede escribirse por escala como {\"3\":..,\"4\":..,\"5\":..,\"6\":..}) y con la meta impresa en cada Conquista (data/conquistas.json). Cada variante hereda de 'base' y pisa solo lo que cambia. La configuración de la v1.6 está en historico/rev-1.6/simulador-config.",
@@ -157,7 +157,7 @@
       "_borrador_max": "v1.7: 0 (el Borrador del Chat sale del juego base; variante opcional «Chat privado» con 1).",
       "_trueque_descarte": "v1.7: false (el Trueque de Descarte sale del juego; true solo para comparar con la v1.6).",
       "amigo_sin_accion": true,
-      "_amigo_sin_accion": "v1.7: una vez por turno, jugar un «¡Amigo, Date Cuenta!» (modo B) no gasta acción.",
+      "_amigo_sin_accion": "v1.7: una vez por turno, jugar un «¡Date Cuenta!» (modo B) no gasta acción.",
       "kit_marcadas": [
         "buenos_dias",
         "te_extrano",
@@ -173,10 +173,10 @@
     },
     "variantes": {
       "v1_7_oficial": {
-        "_descripcion": "Reglamento v1.7 (reglas/Migajeros_GDD.md, revisión 1.7): meta impresa en cada Conquista por escala, 3 Red Flags y tope 8 · 10 · 8 · 8 para salir, «¡Amigo!» sin gastar acción, sin Trueque de Descarte ni Borrador, «¿Quién me da bola?» en 5–6J, 3J con 3·5·8 y kit con marca ✦. Es la base."
+        "_descripcion": "Reglamento v1.7 (reglas/Migajeros_GDD.md, revisión 1.7): meta impresa en cada Conquista por escala, 3 Red Flags y tope 8 · 10 · 8 · 8 para salir, «¡Date Cuenta!» sin gastar acción, sin Trueque de Descarte ni Borrador, «¿Quién me da bola?» en 5–6J, 3J con 3·5·8 y kit con marca ✦. Es la base."
       },
       "v1_7_amor_fugaz": {
-        "_descripcion": "«Amor Fugaz» v1.7, modo introductorio: meta 22 en todas las escalas, 2 Red Flags para salir (3 en 5–6 jugadores) sin tope, sin Manía ni Releer el Chat, trato normal (sin «¿Quién me da bola?»). «¡Amigo!» sin acción. Conquista al azar.",
+        "_descripcion": "«Amor Fugaz» v1.7, modo introductorio: meta 22 en todas las escalas, 2 Red Flags para salir (3 en 5–6 jugadores) sin tope, sin Manía ni Releer el Chat, trato normal (sin «¿Quién me da bola?»). «¡Date Cuenta!» sin acción. Conquista al azar.",
         "meta_migajas": 22,
         "meta_en_conquista": false,
         "darse_cuenta": {
@@ -227,7 +227,7 @@
         "bono_trato_sin_lider": true
       },
       "v1_6_anterior": {
-        "_descripcion": "Reglamento v1.6 anterior, para comparar: meta 30 · 30 · 28 · 24 + modificador de la Conquista, Red Flags 3 · 4 · 4 · 3, tope 8 · 18 · sin tope · 8, Borrador, Trueque de Descarte, «¡Amigo!» gasta acción, kit cualquiera, 3J 3·5·7.",
+        "_descripcion": "Reglamento v1.6 anterior, para comparar: meta 30 · 30 · 28 · 24 + modificador de la Conquista, Red Flags 3 · 4 · 4 · 3, tope 8 · 18 · sin tope · 8, Borrador, Trueque de Descarte, «¡Date Cuenta!» gasta acción, kit cualquiera, 3J 3·5·7.",
         "meta_en_conquista": false,
         "modificador_meta_conquista": true,
         "migajas_por_asiento": {
@@ -263,7 +263,7 @@
         }
       },
       "v1_6_amor_fugaz_anterior": {
-        "_descripcion": "«Amor Fugaz» de la v1.6, para comparar: meta 22 (6J: 20), sin Borrador ni Trueque, «¡Amigo!» gasta acción, kit cualquiera.",
+        "_descripcion": "«Amor Fugaz» de la v1.6, para comparar: meta 22 (6J: 20), sin Borrador ni Trueque, «¡Date Cuenta!» gasta acción, kit cualquiera.",
         "meta_migajas": {
           "3": 22,
           "4": 22,
@@ -652,7 +652,7 @@
           ],
           "copias": 3,
           "reaccion": true,
-          "regla": "⚡ Cancelá un Histeriqueo, Red Flag o «¡Amigo!» que te apunte.",
+          "regla": "⚡ Cancelá un Histeriqueo, Red Flag o «¡Date Cuenta!» que te apunte.",
           "frase": "Tuve una semana re complicada (estuve mirando el techo cuatro días).",
           "icono": "🏃",
           "codigo": "v1_2"

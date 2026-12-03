@@ -58,7 +58,7 @@ Parámetros de `"base"` (los valores de la tabla de la sección 3 del GDD 1.7):
   `bono_trato_socio` (+1). Si el Banco no alcanza para un pago, el faltante lo paga el líder.
 - Turno: `acciones_por_turno` (2), `capricho_max_por_turno` (1), `mano_max` (5), `mercado_cartas` (3), `costo_mercado` (2),
   `costo_releer_chat` (3), `releer_chat` (`true`). Desde v1.7: `borrador_max` 0 (el Borrador pasa a la variante opcional «Chat privado»),
-  `trueque_descarte` `false` (sale del juego) y `amigo_sin_accion` `true` («¡Amigo, Date Cuenta!» no gasta acción, una vez por turno;
+  `trueque_descarte` `false` (sale del juego) y `amigo_sin_accion` `true` («¡Date Cuenta!» no gasta acción, una vez por turno;
   el resumen cuenta cuántas veces se usa: `amigo_libre`).
 - Kit: `kit_marcadas` (lista de ids de las cartas con la marca ✦: el kit inicial sale de ahí). Con `null`, cualquier carta de la familia (como en v1.6).
 - Inversión y Crisis: `inversion_limite` (5), `renta_umbral` (3; la renta es +1 en total), `crisis_conserva` (1), `crisis_multa` (1)

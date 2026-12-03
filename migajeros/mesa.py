@@ -124,7 +124,7 @@ class BotHumano(Bot):
             d = P.defs.get((carta.id, carta.sub), {})
             if "efecto" in d:  # declarativa: el objetivo se elige al resolver
                 if carta.id == "darse_cuenta" and P.r.get("amigo_sin_accion") and not P.amigo_libre_usado:
-                    def libre(c=carta):  # v1.7: un «¡Amigo!» por turno no gasta acción
+                    def libre(c=carta):  # v1.7: un «¡Date Cuenta!» por turno no gasta acción
                         P.amigo_libre_usado = True
                         P.stats["amigo_libre"] += 1
                         P.jugar_carta(j, c, {})
@@ -195,7 +195,7 @@ class BotHumano(Bot):
 
     def elegir_dilema(self, op, actor):
         carta = self.p.carta_en_juego
-        r = self.preguntar("dilema", f"💡 {actor.nombre} te juega {self.mesa.titulo(carta) if carta else '«¡Amigo!»'}. ¿Qué hacés?", [
+        r = self.preguntar("dilema", f"💡 {actor.nombre} te juega {self.mesa.titulo(carta) if carta else '«¡Date Cuenta!»'}. ¿Qué hacés?", [
             {"id": "negarse", "texto": "Negarse («esta vez va a cambiar»)", "detalle": texto_ops(op["negarse"])},
             {"id": "aceptar", "texto": "Aceptar la crítica («tenías razón»)", "detalle": texto_ops(op["aceptar"])}])
         return "aceptar" if r == "aceptar" else "negarse"

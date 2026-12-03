@@ -307,7 +307,7 @@ class Partida:
             self._turno_actual, self._inicio_turno = j, len(self.lineas)
             self.log(f"▶ Turno de {j.nombre} · {j.migajas} 🍞")
         self.capricho_usado = 0
-        self.amigo_libre_usado = False  # v1.7: un «¡Amigo!» por turno sin gastar acción
+        self.amigo_libre_usado = False  # v1.7: un «¡Date Cuenta!» por turno sin gastar acción
         j.contacto_cero = False
         if j.necesito_tiempo:  # expira sin usarse
             self.archivo.append(j.necesito_tiempo)
@@ -335,7 +335,7 @@ class Partida:
             hecho = bot.accion()
             if not hecho:
                 break
-            if hecho == "amigo_libre":  # v1.7: el «¡Amigo!» no gasta acción
+            if hecho == "amigo_libre":  # v1.7: el «¡Date Cuenta!» no gasta acción
                 continue
             usadas += 1
         # Paso 4: cierre (v1.6: robás al cerrar, así pensás tu jugada mientras juegan los demás)
@@ -500,7 +500,7 @@ class Partida:
         """Devuelve None si el efecto se cancela; si no, un dict de modificadores."""
         carta = self.carta_en_juego
         bot = self.bots[obj.idx]
-        # v1.4: Necesito tiempo puede dejar pasar un «¡Amigo!» que querés aceptar
+        # v1.4: Necesito tiempo puede dejar pasar un «¡Date Cuenta!» que querés aceptar
         deja_pasar = carta is not None and carta.id == "darse_cuenta" and bot.en_salida()
         if obj.necesito_tiempo and not deja_pasar:
             self.archivo.append(obj.necesito_tiempo)

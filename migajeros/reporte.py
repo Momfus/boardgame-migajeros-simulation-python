@@ -128,10 +128,10 @@ def generar_html(filas, variantes, jugadores, ruta, objetivo_dc=30):
     cols = [("partidas", "Partidas", "{:.0f}"), ("rey", "% Rey", "{:.1f}"), ("dc", "% Darse Cuenta", "{:.1f}"),
             ("trabada", "% Trabada", "{:.1f}"), ("rondas", "Rondas", "{:.1f}"), ("turnos", "Turnos", "{:.1f}"),
             ("caprichos", "Caprichos", "{:.1f}"), ("crisis", "Crisis", "{:.2f}"), ("rf_accion", "Red Flags como acción", "{:.1f}"),
-            ("dc_intervencion", "«¡Amigo, Date Cuenta!»", "{:.1f}"), ("reacciones", "Reacciones", "{:.1f}"), ("tratos", "Tratos", "{:.1f}"),
+            ("dc_intervencion", "«¡Date Cuenta!»", "{:.1f}"), ("reacciones", "Reacciones", "{:.1f}"), ("tratos", "Tratos", "{:.1f}"),
             ("bono_trato", "Bono de Trato", "{:.2f}"), ("pago_lider", "Paga el líder", "{:.2f}"), ("dc_negarse", "Se niega", "{:.2f}"), ("dc_aceptar", "Acepta", "{:.2f}"),
             ("compras_mercado", "Mercado", "{:.1f}"), ("releer", "Releer el Chat", "{:.2f}"), ("renovar", "Renovar", "{:.1f}"),
-            ("trueques_descarte", "Trueque de Descarte", "{:.2f}"), ("borrador_guardadas", "Borrador (guardadas)", "{:.1f}"), ("amigo_libre", "«¡Amigo!» sin acción", "{:.2f}")]
+            ("trueques_descarte", "Trueque de Descarte", "{:.2f}"), ("borrador_guardadas", "Borrador (guardadas)", "{:.1f}"), ("amigo_libre", "«¡Date Cuenta!» sin acción", "{:.2f}")]
     t = ["<h2>3. Tabla completa (promedios por partida)</h2><div class='tabla'><table><tr><th>Variante</th><th>J</th>"
          + "".join(f"<th>{c[1]}</th>" for c in cols) + "</tr>"]
     for v in nombres:

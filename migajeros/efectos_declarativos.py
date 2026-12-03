@@ -27,7 +27,7 @@ Un efecto es una lista de operaciones que se aplican en orden. Cada operación e
     {"op": "elegir", "opciones": [[...], [...]]}
                                             quien juega elige una de las listas
     {"op": "dilema", "negarse": [...], "aceptar": [...]}
-                                            el SUJETO elige (se usa en «¡Amigo, Date Cuenta!»)
+                                            el SUJETO elige (se usa en «¡Date Cuenta!»)
 
 Si una carta necesita algo que no existe, se agrega una operación nueva en OPS (valor + ejecución) o,
 para casos muy particulares, un efecto en código en efectos.py / efectos_v1_2.py (ver README, "Cómo agregar una carta").
