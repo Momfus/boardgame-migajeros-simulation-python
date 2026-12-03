@@ -630,7 +630,7 @@
         {
           "id": "darse_cuenta",
           "sub": "usando",
-          "subtitulo": "«¡Amigo, te está usando!»",
+          "subtitulo": "«¡Te está usando!»",
           "nombre": "Darse Cuenta",
           "familia": "REALIDAD",
           "etiquetas": [
@@ -672,7 +672,7 @@
         {
           "id": "darse_cuenta",
           "sub": "visto",
-          "subtitulo": "«¡Amigo, te clavó el visto!»",
+          "subtitulo": "«¡Te clavó el visto!»",
           "nombre": "Darse Cuenta",
           "familia": "REALIDAD",
           "etiquetas": [
@@ -714,7 +714,7 @@
         {
           "id": "darse_cuenta",
           "sub": "capturas",
-          "subtitulo": "«¡Amigo, mirá las capturas!»",
+          "subtitulo": "«¡Mirá las capturas!»",
           "nombre": "Darse Cuenta",
           "familia": "REALIDAD",
           "etiquetas": [
@@ -756,7 +756,7 @@
         {
           "id": "darse_cuenta",
           "sub": "grupo",
-          "subtitulo": "«¡Amigo, el grupo opina!»",
+          "subtitulo": "«¡El grupo opina!»",
           "nombre": "Darse Cuenta",
           "familia": "REALIDAD",
           "etiquetas": [
